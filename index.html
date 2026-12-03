@@ -243,6 +243,32 @@
   body.tema-capodanno .decorazione-capodanno { display: block; }
   body.tema-capodanno .titolo-form::before { content: "🎆 "; }
 
+  /* 🧹 Befana: bordeaux e oro su fondo crema (catalogo Befana 2027) */
+  body.tema-befana {
+    --rosa-chiara: #f5e6e0;
+    --rosa: #6b1238;
+    --rosa-scura: #490b26;
+    --oro: #c9982f;
+    --menta: #8a6a1e;
+    --crema: #fbf3e6;
+    --superficie: #ffffff;
+    --testo: #3a1024;
+    --testo-muto: #7d6670;
+    --bordo: #ecdcc8;
+    --bordo-tratteggiato: #c9982f;
+    --danger: #b3263c;
+    --bagliore-1: rgba(107, 18, 56, 0.12);
+    --bagliore-2: rgba(201, 152, 47, 0.18);
+    --globo1-a: #f3dc9c; --globo1-b: #c9982f; /* oro */
+    --globo2-a: #a8456c; --globo2-b: #490b26; /* bordeaux */
+    --globo3-a: #fffaf0; --globo3-b: #ecdcc0; /* crema */
+    --globo4-a: #d9647a; --globo4-b: #9b1c33; /* rosso calza */
+    --globo5-a: #7fae8c; --globo5-b: #2c5b43; /* verde */
+  }
+  body.tema-befana .decorazione-palloncini { display: none; }
+  body.tema-befana .decorazione-befana { display: block; }
+  body.tema-befana .titolo-form::before { content: "🧹 "; }
+
   /* 🌿 Ristoro il Fauno (collaborazione): verde e salvia del loro sito, logo in cima a ogni pagina */
   body.tema-fauno {
     --rosa-chiara: #e8efe6;
@@ -306,6 +332,7 @@
   .decorazione-halloween { display: none; width: 100%; height: auto; pointer-events: none; user-select: none; }
   .decorazione-carnevale { display: none; width: 100%; height: auto; pointer-events: none; user-select: none; }
   .decorazione-capodanno { display: none; width: 100%; height: auto; pointer-events: none; user-select: none; }
+  .decorazione-befana { display: none; width: 100%; height: auto; pointer-events: none; user-select: none; }
   body.tema-matrimonio_bimbi .decorazione-palloncini { display: none; }
   body.tema-matrimonio_bimbi .decorazione-fiori { display: block; }
   /* Titoli in oro chiaro: l'oro scuro di prima si leggeva male sullo sfondo prugna. */
@@ -1021,6 +1048,26 @@
       <path d="M215.0 144.0 L216.7 148.3 L221.0 150.0 L216.7 151.7 L215.0 156.0 L213.3 151.7 L209.0 150.0 L213.3 148.3 Z" fill="#1c2a4e" opacity="0.7"/>
       <path d="M520.0 83.0 L521.4 86.6 L525.0 88.0 L521.4 89.4 L520.0 93.0 L518.6 89.4 L515.0 88.0 L518.6 86.6 Z" fill="#c9993a" opacity="0.6"/>
       <g fill="#c9993a" opacity="0.85"><circle cx="300" cy="78" r="2.3"/><circle cx="380" cy="150" r="2"/><circle cx="560" cy="60" r="2.2"/><circle cx="700" cy="150" r="2"/><circle cx="930" cy="110" r="2.2"/><circle cx="440" cy="100" r="1.8"/></g>
+      </svg>
+
+      <svg class="decorazione-befana" viewBox="0 0 1000 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0 18 Q140 72 290 36 Q420 12 520 20" fill="none" stroke="#8a6a1e" stroke-width="2.4"/>
+      <g transform="translate(78 52) rotate(6)"><path d="M-4 -14 v14" stroke="#8a6a1e" stroke-width="2"/><path d="M-24 8 h40 v52 q0 16 -14 26 l-22 15 q-20 11 -30 -6 q-9 -17 9 -28 l17 -11 z" fill="#9b1c33"/><rect x="-28" y="0" width="48" height="17" rx="7" fill="#fbf1dc" stroke="#c9982f" stroke-width="1.5"/><path d="M-44 69 q14 5 18 23" fill="none" stroke="#6b1238" stroke-width="9" stroke-linecap="round" opacity="0.8"/><circle cx="-6" cy="38" r="5" fill="#f3dc9c"/><circle cx="6" cy="54" r="3.5" fill="#f3dc9c"/></g>
+      <g transform="translate(196 64) rotate(-4)"><path d="M-4 -14 v14" stroke="#8a6a1e" stroke-width="2"/><path d="M-24 8 h40 v52 q0 16 -14 26 l-22 15 q-20 11 -30 -6 q-9 -17 9 -28 l17 -11 z" fill="#2c5b43"/><rect x="-28" y="0" width="48" height="17" rx="7" fill="#fbf1dc" stroke="#c9982f" stroke-width="1.5"/><path d="M-44 69 q14 5 18 23" fill="none" stroke="#1d3f2e" stroke-width="9" stroke-linecap="round" opacity="0.8"/><path d="M-24 32 h40 M-24 46 h40" stroke="#fbf1dc" stroke-width="4" opacity="0.85"/></g>
+      <g transform="translate(318 45) rotate(5)"><path d="M-4 -14 v14" stroke="#8a6a1e" stroke-width="2"/><path d="M-24 8 h40 v52 q0 16 -14 26 l-22 15 q-20 11 -30 -6 q-9 -17 9 -28 l17 -11 z" fill="#6b1238"/><rect x="-28" y="0" width="48" height="17" rx="7" fill="#fbf1dc" stroke="#c9982f" stroke-width="1.5"/><path d="M-44 69 q14 5 18 23" fill="none" stroke="#490b26" stroke-width="9" stroke-linecap="round" opacity="0.8"/><rect x="-14" y="34" width="20" height="20" rx="3" fill="#fbf1dc" opacity="0.9"/><path d="M-14 34 l20 20 M6 34 l-20 20" stroke="#9b1c33" stroke-width="1.4"/></g>
+      <g transform="translate(432 33) rotate(-6)"><path d="M-4 -14 v14" stroke="#8a6a1e" stroke-width="2"/><path d="M-24 8 h40 v52 q0 16 -14 26 l-22 15 q-20 11 -30 -6 q-9 -17 9 -28 l17 -11 z" fill="#9b1c33"/><rect x="-28" y="0" width="48" height="17" rx="7" fill="#fbf1dc" stroke="#c9982f" stroke-width="1.5"/><path d="M-44 69 q14 5 18 23" fill="none" stroke="#6b1238" stroke-width="9" stroke-linecap="round" opacity="0.8"/><path d="M-24 32 h40 M-24 46 h40" stroke="#fbf1dc" stroke-width="4" opacity="0.85"/></g>
+      <circle cx="858" cy="82" r="68" fill="#f6e2a4"/><circle cx="836" cy="62" r="10" fill="#e6c977" opacity="0.6"/><circle cx="882" cy="108" r="14" fill="#e6c977" opacity="0.5"/>
+      <g fill="#3a1024" transform="translate(854 90) rotate(-8) scale(0.8)"><path d="M-112 20 L96 -6 L97 0 L-110 28 Z"/><path d="M-106 24 L-168 6 Q-150 26 -172 34 Q-148 36 -164 56 Q-132 42 -104 30 Z"/><path d="M-30 12 Q-62 6 -84 24 Q-44 22 -34 30 L10 16 Z"/><path d="M-26 14 Q-20 -22 8 -34 Q30 -26 34 -6 L58 6 L52 12 L22 4 L26 20 L40 36 L32 39 L12 20 Z"/><circle cx="18" cy="-42" r="13"/><path d="M28 -44 l13 6 -13 3 z"/><path d="M0 -50 L40 -54 L24 -58 L10 -86 Q-4 -74 -10 -84 L3 -56 Z"/></g>
+      <path d="M540 38 L544.48 49.519999999999996 L556 54 L544.48 58.480000000000004 L540 70 L535.52 58.480000000000004 L524 54 L535.52 49.519999999999996 Z" fill="#c9982f" opacity="0.95"/>
+      <path d="M610 118 L612.8 125.2 L620 128 L612.8 130.8 L610 138 L607.2 130.8 L600 128 L607.2 125.2 Z" fill="#c9982f" opacity="0.85"/>
+      <path d="M662 30 L664.24 35.76 L670 38 L664.24 40.24 L662 46 L659.76 40.24 L654 38 L659.76 35.76 Z" fill="#6b1238" opacity="0.75"/>
+      <path d="M930 27 L933.64 36.36 L943 40 L933.64 43.64 L930 53 L926.36 43.64 L917 40 L926.36 36.36 Z" fill="#c9982f" opacity="0.9"/>
+      <path d="M958 133 L960.52 139.48 L967 142 L960.52 144.52 L958 151 L955.48 144.52 L949 142 L955.48 139.48 Z" fill="#6b1238" opacity="0.7"/>
+      <g transform="translate(505 62)"><path d="M-17 -7 L-8 0 L-17 7 Z M17 -7 L8 0 L17 7 Z" fill="#9b1c33"/><circle r="10" fill="#9b1c33"/><path d="M-5 -7 Q2 0 -3 8" stroke="#fff" stroke-width="2.4" fill="none" opacity="0.7"/></g>
+      <g transform="translate(640 44)"><path d="M-17 -7 L-8 0 L-17 7 Z M17 -7 L8 0 L17 7 Z" fill="#c9982f"/><circle r="10" fill="#c9982f"/><path d="M-5 -7 Q2 0 -3 8" stroke="#fff" stroke-width="2.4" fill="none" opacity="0.7"/></g>
+      <g transform="translate(944 176)"><path d="M-17 -7 L-8 0 L-17 7 Z M17 -7 L8 0 L17 7 Z" fill="#2c5b43"/><circle r="10" fill="#2c5b43"/><path d="M-5 -7 Q2 0 -3 8" stroke="#fff" stroke-width="2.4" fill="none" opacity="0.7"/></g>
+      <g transform="translate(135 168)"><path d="M-17 -7 L-8 0 L-17 7 Z M17 -7 L8 0 L17 7 Z" fill="#c9982f"/><circle r="10" fill="#c9982f"/><path d="M-5 -7 Q2 0 -3 8" stroke="#fff" stroke-width="2.4" fill="none" opacity="0.7"/></g>
+      <g fill="#c9982f" opacity="0.85"><circle cx="486" cy="108" r="2.4"/><circle cx="640" cy="84" r="2.2"/><circle cx="700" cy="120" r="2"/><circle cx="880" cy="22" r="2.2"/><circle cx="975" cy="92" r="2.4"/><circle cx="345" cy="188" r="2"/></g>
       </svg>
 
       <div class="decorazione-fauno">
