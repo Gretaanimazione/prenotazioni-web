@@ -1,0 +1,3 @@
+# Immagini che il sito puo' ridurre (anteprima dell'invito su WhatsApp).
+[images]
+  remote_images = ["https://mvzxzynapaegqmhkfpqa\\.supabase\\.co/.*"]

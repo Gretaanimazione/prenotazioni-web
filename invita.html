@@ -35,11 +35,23 @@
   .messaggio { font-style: italic; font-size: 15px; line-height: 1.5; margin: 14px 0 0; padding: 12px 14px; border-radius: 12px; background: rgba(224,168,0,0.12); }
   a.mappa { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--accento-scuro); }
   .conferma-box { margin-top: 18px; background: var(--carta); border: 1px solid var(--bordo); border-radius: 18px; padding: 18px; }
-  .conferma-box h2 { font-family: var(--titolo); font-size: 20px; margin: 0 0 4px; text-align: center; }
+  .conferma-box h2 { font-family: var(--titolo); font-size: 20px; line-height: 1.25; margin: 0 0 6px; text-align: center; }
   .conferma-box p.sotto { margin: 0 0 14px; font-size: 14px; text-align: center; opacity: 0.85; }
   label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; margin: 10px 0 4px; }
   input { width: 100%; padding: 13px 14px; border: 1.5px solid var(--bordo); border-radius: 12px; font-family: inherit; font-size: 16px; color: #3e2723; background: #fff; }
   .doppio { display: flex; gap: 10px; margin-top: 16px; }
+  .scelte { display: flex; flex-direction: column; gap: 10px; }
+  .scelte button.pulsante { width: 100%; flex: none; }
+  .scelte button.scelto { box-shadow: 0 0 0 3px var(--accento); }
+  .quanti-titolo { font-family: var(--titolo); font-size: 19px; font-weight: 700; text-align: center; margin: 18px 0 8px; }
+  .quanti { display: flex; gap: 10px; }
+  .conta { flex: 1; border: 1.5px solid var(--bordo); border-radius: 14px; padding: 10px 8px; text-align: center; }
+  .conta .chi { font-size: 13px; font-weight: 600; }
+  .conta .riga { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .conta .riga button { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--accento); background: transparent; color: var(--testo); font-size: 22px; line-height: 1; cursor: pointer; font-family: inherit; }
+  .conta .numero { font-size: 24px; font-weight: 600; min-width: 28px; }
+  .invia { width: 100%; margin-top: 16px; }
+  .scelte button.invia { flex: none; }
   button.pulsante { flex: 1; padding: 15px 10px; border: none; border-radius: 14px; font-family: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
   button.si { background: var(--verde); color: var(--verde-scuro); }
   button.no { background: transparent; border: 1.5px solid var(--bordo); color: var(--testo); }
@@ -164,34 +176,69 @@
     modulo(box, d, dt, inizio, luogo, tipo);
   }
 
+  // Un contatore con - e + (adulti, bambini).
+  function contatore(etichetta, iniziale) {
+    var valore = iniziale;
+    var numero = el('span', { class: 'numero', testo: String(valore), 'aria-live': 'polite' });
+    function cambia(di) { valore = Math.max(0, Math.min(20, valore + di)); numero.textContent = String(valore); }
+    var meno = el('button', { type: 'button', testo: '−', 'aria-label': 'Uno in meno: ' + etichetta });
+    var piu = el('button', { type: 'button', testo: '+', 'aria-label': 'Uno in più: ' + etichetta });
+    meno.addEventListener('click', function () { cambia(-1); });
+    piu.addEventListener('click', function () { cambia(1); });
+    return {
+      nodo: el('div', { class: 'conta' }, [el('div', { class: 'chi', testo: etichetta }), el('div', { class: 'riga' }, [meno, numero, piu])]),
+      valore: function () { return valore; }
+    };
+  }
+
+  // Prima si sceglie "Confermo" o "Non potrò esserci", poi compaiono le domande.
   function modulo(box, d, dt, inizio, luogo, tipo) {
     box.innerHTML = '';
     var nome = el('input', { type: 'text', autocomplete: 'name', maxlength: '100', placeholder: 'Nome e cognome' });
     var tel = el('input', { type: 'tel', autocomplete: 'tel', maxlength: '40', placeholder: 'Il tuo numero di cellulare' });
-    var pers = el('input', { type: 'number', min: '1', max: '20', value: '1', inputmode: 'numeric' });
-    var errore = el('div', { class: 'errore' });
-    var si = el('button', { type: 'button', class: 'pulsante si', testo: 'Ci sarò! 🎉' });
-    var no = el('button', { type: 'button', class: 'pulsante no', testo: 'Non posso' });
+    var adulti = contatore('Adulti', 1);
+    var bambini = contatore('Bambini', 0);
+    var si = el('button', { type: 'button', class: 'pulsante si', testo: 'Confermo, ci sarò 🎉', 'aria-pressed': 'false' });
+    var no = el('button', { type: 'button', class: 'pulsante no', testo: 'Non potrò esserci', 'aria-pressed': 'false' });
+    var domande = el('div', {});
 
-    function invia(stato) {
-      errore.textContent = '';
-      if (!nome.value.trim()) { errore.textContent = 'Scrivi il tuo nome.'; return; }
-      if (stato === 'confermato' && tel.value.replace(/\D/g, '').length < 8) { errore.textContent = 'Scrivi il tuo numero di cellulare.'; return; }
-      si.disabled = no.disabled = true;
-      chiama('rispondi', { nome: nome.value, telefono: tel.value, stato: stato, persone: parseInt(pers.value, 10) || 1 })
-        .then(function () { grazie(box, d, dt, inizio, luogo, stato, nome.value.trim()); })
-        .catch(function (e) { errore.textContent = e.message; si.disabled = no.disabled = false; });
+    function mostra(stato) {
+      var confermo = stato === 'confermato';
+      si.className = 'pulsante si' + (confermo ? ' scelto' : '');
+      no.className = 'pulsante no' + (confermo ? '' : ' scelto');
+      si.setAttribute('aria-pressed', String(confermo));
+      no.setAttribute('aria-pressed', String(!confermo));
+      domande.innerHTML = '';
+      var errore = el('div', { class: 'errore', role: 'alert' });
+      var invia = el('button', { type: 'button', class: 'pulsante si invia', testo: confermo ? 'Invia la conferma' : 'Invia la risposta' });
+      invia.addEventListener('click', function () {
+        errore.textContent = '';
+        if (confermo && adulti.valore() + bambini.valore() === 0) { errore.textContent = 'Scrivi quanti sarete.'; return; }
+        if (!nome.value.trim()) { errore.textContent = 'Scrivi il tuo nome.'; return; }
+        if (confermo && tel.value.replace(/\D/g, '').length < 8) { errore.textContent = 'Scrivi il tuo numero di cellulare.'; return; }
+        invia.disabled = si.disabled = no.disabled = true;
+        var dati = { nome: nome.value, telefono: tel.value, stato: stato };
+        if (confermo) { dati.adulti = adulti.valore(); dati.bambini = bambini.valore(); dati.persone = adulti.valore() + bambini.valore(); }
+        chiama('rispondi', dati)
+          .then(function () { grazie(box, d, dt, inizio, luogo, stato, nome.value.trim()); })
+          .catch(function (e) { errore.textContent = e.message; invia.disabled = si.disabled = no.disabled = false; });
+      });
+      if (confermo) {
+        domande.appendChild(el('div', { class: 'quanti-titolo', testo: 'Quanti sarete?' }));
+        domande.appendChild(el('div', { class: 'quanti' }, [adulti.nodo, bambini.nodo]));
+      }
+      domande.appendChild(el('label', { testo: 'Nome' })); domande.appendChild(nome);
+      domande.appendChild(el('label', { testo: confermo ? 'Cellulare' : 'Cellulare (se vuoi)' })); domande.appendChild(tel);
+      domande.appendChild(invia);
+      domande.appendChild(errore);
     }
-    si.addEventListener('click', function () { invia('confermato'); });
-    no.addEventListener('click', function () { invia('rifiutato'); });
+    si.addEventListener('click', function () { mostra('confermato'); });
+    no.addEventListener('click', function () { mostra('rifiutato'); });
 
-    box.appendChild(el('h2', { testo: 'Conferma la tua presenza' }));
-    box.appendChild(el('p', { class: 'sotto', testo: 'Lascia il tuo nome e il tuo numero: chi ti ha invitato saprà che ci sei.' }));
-    box.appendChild(el('label', { testo: 'Nome' })); box.appendChild(nome);
-    box.appendChild(el('label', { testo: 'Cellulare' })); box.appendChild(tel);
-    box.appendChild(el('label', { testo: 'Quante persone (compreso te)?' })); box.appendChild(pers);
-    box.appendChild(el('div', { class: 'doppio' }, [si, no]));
-    box.appendChild(errore);
+    box.appendChild(el('h2', { testo: 'Conferma o rifiuta la tua presenza' }));
+    box.appendChild(el('p', { class: 'sotto', testo: 'Chi ti ha invitato potrà organizzarsi al meglio.' }));
+    box.appendChild(el('div', { class: 'scelte' }, [si, no]));
+    box.appendChild(domande);
   }
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
