@@ -2059,6 +2059,12 @@
     }
     wrapper.appendChild(label);
 
+    // Pagine di catalogo mostrate sopra la domanda (es. allestimenti del Pingus): elenco di percorsi
+    // in "immagini".
+    (domanda.immagini || []).forEach(function (percorso) {
+      wrapper.appendChild(el('img', { class: 'catalogo-scelta', src: percorso, alt: trD(domanda, 'testo'), loading: 'lazy' }));
+    });
+
     function segna(valore) {
       risposte[domanda.id] = valore;
       onCambia();
