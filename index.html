@@ -358,6 +358,8 @@
       radial-gradient(circle at 100% 0%, var(--bagliore-2), transparent 42%),
       var(--crema);
   }
+  body.in-attesa { background: #fffaf4; }
+  body.in-attesa .intestazione, body.in-attesa .piede { visibility: hidden; }
   .pagina { max-width: 640px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
 
   /* ---------- Intestazione con palloncini ---------- */
@@ -726,6 +728,69 @@
 </style>
 </head>
 <body>
+  <script>
+  // La veste giusta fin dal primo istante, senza aspettare il server: per ogni link si usa quella vista
+  // l'ultima volta su questo telefono, altrimenti quella dell'elenco qui sotto. Per un link non ancora in
+  // elenco si mostra una schermata neutra, mai i palloncini di un'altra veste. Poi comanda sempre il server.
+  (function () {
+    var VESTI = {
+      'adult-entertainment-en': 'intrattenimento_adulti',
+      'babbo-natale-domicilio': 'natale',
+      'babbo-natale-domicilio-200': 'natale',
+      'binario-magico': 'harry_potter',
+      'collab-wedding-en': 'matrimonio_bimbi',
+      'collab-wedding-en-adults': 'intrattenimento_adulti',
+      'due-giorni-su-misura': 'pacchetto_personalizzato',
+      'halloween-su-misura': 'halloween',
+      'natale-svizzera': 'natale',
+      'pacchetto-su-misura': 'pacchetto_personalizzato',
+      'pingus-english-school': 'pingus',
+      'piu-date-orari-da-concordare': 'pacchetto_personalizzato',
+      'prenota-il-tuo-allestimento': 'allestimento',
+      'prenotazione-adulti': 'intrattenimento_adulti',
+      'prenotazione-befana': 'befana',
+      'prenotazione-capodanno': 'capodanno',
+      'prenotazione-carnevale': 'carnevale',
+      'prenotazione-casale-amelia': 'matrimonio_bimbi',
+      'prenotazione-casale-amelia-adulti': 'intrattenimento_adulti',
+      'prenotazione-casale-trusella': 'matrimonio_bimbi',
+      'prenotazione-casale-trusella-adulti': 'intrattenimento_adulti',
+      'prenotazione-cerimonia': 'cerimonia_religiosa',
+      'prenotazione-compleanno': 'compleanno_bimbi',
+      'prenotazione-compleanno-sito': 'compleanno_bimbi',
+      'prenotazione-evento': 'compleanno_bimbi',
+      'prenotazione-giada-fontana': 'matrimonio_bimbi',
+      'prenotazione-giada-fontana-adulti': 'intrattenimento_adulti',
+      'prenotazione-halloween': 'halloween',
+      'prenotazione-jiyu-wedding': 'matrimonio_bimbi',
+      'prenotazione-jiyu-wedding-adulti': 'intrattenimento_adulti',
+      'prenotazione-matrimonio': 'matrimonio_bimbi',
+      'prenotazione-natale': 'natale',
+      'prenotazione-natale-enti': 'natale',
+      'prenotazione-ristoro-il-fauno': 'fauno',
+      'prenotazione-ristoro-il-fauno-adulti': 'fauno',
+      'prenotazione-savina-morandotti': 'savina',
+      'prenotazione-savina-morandotti-adulti': 'savina',
+      'prenotazione-tenuta-passera-marchiotto': 'matrimonio_bimbi',
+      'prenotazione-villa-borghi': 'matrimonio_bimbi',
+      'prenotazione-villa-borghi-adulti': 'intrattenimento_adulti',
+      'prenotazione-villa-renoir': 'matrimonio_bimbi',
+      'prenotazione-villa-renoir-adulti': 'intrattenimento_adulti',
+      'regalo-del-mese': 'compleanno_bimbi',
+      'servizi-adulti-su-misura': 'intrattenimento_adulti',
+      'truccabimbi-su-misura': 'pacchetto_personalizzato',
+      'xm1jQA0k1w9NtXbeCdD-fWJTgTv66vPS': 'intrattenimento_adulti'
+    };
+    var token = null, tema = null;
+    try {
+      token = decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g, '')) || new URLSearchParams(location.search).get('token');
+    } catch (e) {}
+    if (!token) return;
+    try { tema = localStorage.getItem('veste_link_' + token); } catch (e) {}
+    if (!tema && Object.prototype.hasOwnProperty.call(VESTI, token)) tema = VESTI[token];
+    document.body.className = !tema ? 'in-attesa' : tema === 'compleanno_bimbi' ? '' : 'tema-' + tema;
+  })();
+  </script>
   <div class="pagina">
     <header class="intestazione">
       <svg class="decorazione-palloncini" viewBox="0 0 1000 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1519,6 +1584,18 @@
     });
   }
 
+  // All'apertura i dati del link si chiedono una volta sola: la prima schermata riusa quella risposta.
+  var primoCaricamento = null;
+  function caricaLink() {
+    var giaChiesto = primoCaricamento;
+    primoCaricamento = null;
+    return giaChiesto || chiama('carica_link', { url_token: urlToken }).then(ricordaVeste);
+  }
+  function ricordaVeste(link) {
+    try { if (link && link.tema) localStorage.setItem('veste_link_' + urlToken, link.tema); } catch (e) {}
+    return link;
+  }
+
   function el(tag, attrs, figli) {
     var e = document.createElement(tag);
     if (attrs) Object.keys(attrs).forEach(function (k) {
@@ -1646,7 +1723,7 @@
     app.innerHTML = '';
     app.appendChild(testo('p', 'caricamento', 'Caricamento del modulo…'));
 
-    chiama('carica_link', { url_token: urlToken }).then(function (link) {
+    caricaLink().then(function (link) {
       applicaTema(link.tema); impostaWebApp(link);
       chiama('pacchetti_pubblici', { url_token: urlToken }).then(function (pacchetti) {
         renderModulo(link, pacchetti);
@@ -3723,7 +3800,7 @@
     // di quando e' stata iniziata: dopo una modifica al modulo (es. nuovo servizio o nuova domanda
     // dell'orario) chi riprendeva una bozza vecchia continuava a vedere il modulo di prima. Le risposte gia'
     // scritte restano (sono legate all'id della domanda).
-    var linkAttuale = chiama('carica_link', { url_token: urlToken }).catch(function () { return null; });
+    var linkAttuale = caricaLink().catch(function () { return null; });
     var elencoPacchetti = chiama('pacchetti_pubblici', {}).catch(function () { return []; });
     Promise.all([elencoPacchetti, linkAttuale]).then(function (esiti) {
       renderModuloBozza(p, esiti[0], esiti[1]);
@@ -3759,7 +3836,7 @@
     mostraIndietro(false);
     app.innerHTML = '';
     app.appendChild(testo('p', 'caricamento', 'Caricamento…'));
-    chiama('carica_link', { url_token: urlToken }).then(function (link) {
+    caricaLink().then(function (link) {
       applicaTema(link.tema); impostaWebApp(link);
       renderSceltaIniziale(link);
     }).catch(function (err) {
@@ -4177,7 +4254,14 @@
   // Prima di mostrare qualunque schermata serve sapere la lingua del link (italiano di default: se la
   // richiesta fallisce si procede come sempre, e le schermate seguenti mostreranno l'errore).
   if (urlToken) {
-    chiama('carica_link', { url_token: urlToken }).then(impostaLingua).catch(function () {}).then(avvia);
+    var apertura = chiama('carica_link', { url_token: urlToken }).then(ricordaVeste);
+    apertura.then(function (link) {
+      primoCaricamento = apertura;
+      applicaTema(link.tema);
+      impostaLingua(link);
+    }).catch(function () {
+      document.body.classList.remove('in-attesa');
+    }).then(avvia);
   } else {
     avvia();
   }
