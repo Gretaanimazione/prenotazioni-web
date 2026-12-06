@@ -65,6 +65,9 @@
   .calendario { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
   .calendario a, .calendario button { display: block; padding: 14px; border-radius: 14px; border: 1.5px solid var(--accento); background: transparent; color: var(--testo); text-align: center; text-decoration: none; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
   .calendario .primario { background: var(--accento); color: #fff; }
+  .lingua { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+  .lingua select { font-family: inherit; font-size: 13px; font-weight: 600; padding: 6px 10px; border: 1.5px solid var(--bordo); border-radius: 10px; background: #fff; color: #3e2723; cursor: pointer; }
+  html:not([lang="it"]) .dato .grande { text-transform: none; }
   .piccolo-link { display: block; margin-top: 14px; text-align: center; font-size: 13px; text-decoration: underline; cursor: pointer; background: none; border: none; color: inherit; font-family: inherit; }
 </style>
 </head>
@@ -78,6 +81,133 @@
   var app = document.getElementById('app');
   var MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
   var GIORNI = ['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+
+  // ---- Lingua -----------------------------------------------------------------------------------
+  // Italiano, English, Español, Français, Deutsch. Il testo italiano e' anche la chiave del dizionario:
+  // senza traduzione (o lingua sconosciuta) si vede l'italiano. Lingua scelta, in quest'ordine:
+  //   1. ?lang=xx nell'indirizzo (anche la scelta fatta col selettore, che lo scrive li')
+  //   2. la lingua della cliente che ha creato l'invito (il server la manda in dati.lingua)
+  //   3. la lingua del browser (solo se il server non ha detto niente)
+  //   4. italiano
+  var LINGUE = [['it', 'Italiano'], ['en', 'English'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch']];
+  var POSTO = { en: 0, es: 1, fr: 2, de: 3 };
+  var lingua = 'it';
+  var linguaInvito = null; // quella mandata dal server
+
+  function valida(codice) {
+    if (!codice) return null;
+    var base = String(codice).slice(0, 2).toLowerCase();
+    for (var i = 0; i < LINGUE.length; i++) if (LINGUE[i][0] === base) return base;
+    return null;
+  }
+  function daIndirizzo() {
+    try { return valida(new URLSearchParams(location.search).get('lang')); } catch (e) { return null; }
+  }
+  function daBrowser() {
+    var elenco = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language];
+    for (var i = 0; i < elenco.length; i++) { var l = valida(elenco[i]); if (l) return l; }
+    return null;
+  }
+
+  // Per ogni testo italiano: [inglese, spagnolo, francese, tedesco].
+  var TRAD = {
+    'Caricamento…': ['Loading…', 'Cargando…', 'Chargement…', 'Wird geladen…'],
+    'Lingua': ['Language', 'Idioma', 'Langue', 'Sprache'],
+    'Sei invitato! — Greta Animazione e Allestimenti': ['You’re invited! — Greta Animazione e Allestimenti', '¡Estás invitado/a! — Greta Animazione e Allestimenti', 'Vous êtes invité(e) ! — Greta Animazione e Allestimenti', 'Du bist eingeladen! — Greta Animazione e Allestimenti'],
+    'Sei invitato!': ['You’re invited!', '¡Estás invitado/a!', 'Vous êtes invité(e) !', 'Du bist eingeladen!'],
+    // Titolo della festa
+    'Ci sposiamo!': ['We’re getting married!', '¡Nos casamos!', 'Nous nous marions !', 'Wir heiraten!'],
+    '{sposi} si sposano!': ['{sposi} are getting married!', '¡{sposi} se casan!', '{sposi} se marient !', '{sposi} heiraten!'],
+    'La festa di compleanno di {nome}': ['{nome}’s birthday party', 'La fiesta de cumpleaños de {nome}', 'La fête d’anniversaire de {nome}', 'Die Geburtstagsfeier von {nome}'],
+    'Una festa di compleanno': ['A birthday party', 'Una fiesta de cumpleaños', 'Une fête d’anniversaire', 'Eine Geburtstagsfeier'],
+    'La festa di Natale': ['The Christmas party', 'La fiesta de Navidad', 'La fête de Noël', 'Die Weihnachtsfeier'],
+    'La festa di Halloween': ['The Halloween party', 'La fiesta de Halloween', 'La fête d’Halloween', 'Die Halloween-Party'],
+    'La festa di Carnevale': ['The Carnival party', 'La fiesta de Carnaval', 'La fête de Carnaval', 'Die Karnevalsfeier'],
+    'La festa di {nome}': ['{nome}’s party', 'La fiesta de {nome}', 'La fête de {nome}', 'Die Feier von {nome}'],
+    'Una festa speciale': ['A special party', 'Una fiesta especial', 'Une fête spéciale', 'Eine besondere Feier'],
+    // Dove e quando
+    'dalle {a} alle {b}': ['from {a} to {b}', 'de {a} a {b}', 'de {a} à {b}', 'von {a} bis {b}'],
+    'dalle {a}': ['from {a}', 'a partir de las {a}', 'à partir de {a}', 'ab {a}'],
+    '📍 Apri la mappa': ['📍 Open the map', '📍 Abrir el mapa', '📍 Ouvrir la carte', '📍 Karte öffnen'],
+    'Il tuo invito': ['Your invitation', 'Tu invitación', 'Votre invitation', 'Deine Einladung'],
+    'Locandina dell’invito': ['Invitation poster', 'Cartel de la invitación', 'Affiche de l’invitation', 'Einladungsplakat'],
+    // Risposta dell'ospite
+    'Conferma o rifiuta la tua presenza': ['Confirm or decline your attendance', 'Confirma o rechaza tu asistencia', 'Confirmez ou déclinez votre présence', 'Sag zu oder ab'],
+    'Chi ti ha invitato potrà organizzarsi al meglio.': ['This helps whoever invited you plan everything well.', 'Así quien te ha invitado podrá organizarse mejor.', 'Ainsi la personne qui vous a invité pourra mieux s’organiser.', 'So kann die Person, die dich eingeladen hat, alles gut planen.'],
+    'Confermo, ci sarò 🎉': ['Yes, I’ll be there 🎉', 'Confirmo, estaré allí 🎉', 'Je confirme, je serai là 🎉', 'Ich bin dabei 🎉'],
+    'Non potrò esserci': ['I can’t make it', 'No podré ir', 'Je ne pourrai pas venir', 'Ich kann leider nicht kommen'],
+    'Quanti sarete?': ['How many of you will there be?', '¿Cuántas personas serán?', 'Combien serez-vous ?', 'Wie viele seid ihr?'],
+    'Adulti': ['Adults', 'Adultos', 'Adultes', 'Erwachsene'],
+    'Bambini': ['Children', 'Niños', 'Enfants', 'Kinder'],
+    'Uno in meno: {chi}': ['One less: {chi}', 'Uno menos: {chi}', 'Un de moins : {chi}', 'Einer weniger: {chi}'],
+    'Uno in più: {chi}': ['One more: {chi}', 'Uno más: {chi}', 'Un de plus : {chi}', 'Einer mehr: {chi}'],
+    'Nome': ['Name', 'Nombre', 'Nom', 'Name'],
+    'Nome e cognome': ['First and last name', 'Nombre y apellidos', 'Prénom et nom', 'Vor- und Nachname'],
+    'Cellulare': ['Mobile number', 'Teléfono móvil', 'Portable', 'Handynummer'],
+    'Cellulare (se vuoi)': ['Mobile number (optional)', 'Teléfono móvil (opcional)', 'Portable (facultatif)', 'Handynummer (optional)'],
+    'Il tuo numero di cellulare': ['Your mobile number', 'Tu número de móvil', 'Votre numéro de portable', 'Deine Handynummer'],
+    'Invia la conferma': ['Send confirmation', 'Enviar confirmación', 'Envoyer la confirmation', 'Zusage senden'],
+    'Invia la risposta': ['Send reply', 'Enviar respuesta', 'Envoyer la réponse', 'Antwort senden'],
+    // Dopo la risposta
+    'Grazie {nome}, ti ringraziamo di averci avvisato. Peccato, ci mancherai!': ['Thank you {nome}, we appreciate you letting us know. Too bad, we’ll miss you!', 'Gracias {nome}, te agradecemos que nos hayas avisado. ¡Qué pena, te echaremos de menos!', 'Merci {nome}, nous vous remercions de nous avoir prévenus. Dommage, vous nous manquerez !', 'Danke {nome}, dass du uns Bescheid gesagt hast. Schade, du wirst uns fehlen!'],
+    'Ho cambiato idea: ci sarò': ['I’ve changed my mind: I’ll be there', 'He cambiado de idea: iré', 'J’ai changé d’avis : je serai là', 'Ich habe es mir anders überlegt: Ich komme'],
+    'Perfetto {nome}, ti aspettiamo! La tua presenza è confermata.': ['Perfect {nome}, we’ll see you there! Your attendance is confirmed.', 'Perfecto {nome}, ¡te esperamos! Tu asistencia está confirmada.', 'Parfait {nome}, nous vous attendons ! Votre présence est confirmée.', 'Perfekt {nome}, wir freuen uns auf dich! Deine Zusage ist bestätigt.'],
+    '📅 Aggiungi al calendario (Google)': ['📅 Add to calendar (Google)', '📅 Añadir al calendario (Google)', '📅 Ajouter au calendrier (Google)', '📅 Zum Kalender hinzufügen (Google)'],
+    '🍎 Aggiungi al calendario (iPhone e altri)': ['🍎 Add to calendar (iPhone and others)', '🍎 Añadir al calendario (iPhone y otros)', '🍎 Ajouter au calendrier (iPhone et autres)', '🍎 Zum Kalender hinzufügen (iPhone und andere)'],
+    'Invito di Greta Animazione e Allestimenti': ['Invitation from Greta Animazione e Allestimenti', 'Invitación de Greta Animazione e Allestimenti', 'Invitation de Greta Animazione e Allestimenti', 'Einladung von Greta Animazione e Allestimenti'],
+    'Domani: {titolo}': ['Tomorrow: {titolo}', 'Mañana: {titolo}', 'Demain : {titolo}', 'Morgen: {titolo}'],
+    // Messaggi (anche quelli che arrivano dal server, sempre in italiano)
+    'Scrivi quanti sarete.': ['Tell us how many of you there will be.', 'Escribe cuántas personas seréis.', 'Indiquez combien vous serez.', 'Gib an, wie viele ihr seid.'],
+    'Scrivi il tuo nome.': ['Enter your name.', 'Escribe tu nombre.', 'Saisissez votre nom.', 'Gib deinen Namen ein.'],
+    'Scrivi il tuo numero di cellulare.': ['Enter your mobile number.', 'Escribe tu número de móvil.', 'Saisissez votre numéro de portable.', 'Gib deine Handynummer ein.'],
+    'Scrivi il tuo numero di telefono.': ['Enter your phone number.', 'Escribe tu número de teléfono.', 'Saisissez votre numéro de téléphone.', 'Gib deine Telefonnummer ein.'],
+    'Il numero di telefono non è valido.': ['The phone number isn’t valid.', 'El número de teléfono no es válido.', 'Le numéro de téléphone n’est pas valide.', 'Die Telefonnummer ist ungültig.'],
+    'Non ci sono più posti in lista.': ['There are no more places on the list.', 'Ya no quedan plazas en la lista.', 'Il n’y a plus de places sur la liste.', 'Auf der Liste sind keine Plätze mehr frei.'],
+    'Link non valido.': ['Invalid link.', 'Enlace no válido.', 'Lien non valide.', 'Ungültiger Link.'],
+    'Questo invito non è valido.': ['This invitation isn’t valid.', 'Esta invitación no es válida.', 'Cette invitation n’est pas valide.', 'Diese Einladung ist ungültig.'],
+    'Questo invito non esiste o non è più disponibile.': ['This invitation doesn’t exist or is no longer available.', 'Esta invitación no existe o ya no está disponible.', 'Cette invitation n’existe pas ou n’est plus disponible.', 'Diese Einladung existiert nicht oder ist nicht mehr verfügbar.'],
+    'Qualcosa non ha funzionato. Riprova tra poco.': ['Something went wrong. Please try again in a moment.', 'Algo ha fallado. Inténtalo de nuevo en un momento.', 'Une erreur s’est produite. Réessayez dans un instant.', 'Etwas ist schiefgelaufen. Versuch es gleich noch einmal.'],
+    'Metodo non consentito.': ['Method not allowed.', 'Método no permitido.', 'Méthode non autorisée.', 'Methode nicht erlaubt.'],
+    'Richiesta non valida.': ['Invalid request.', 'Solicitud no válida.', 'Requête non valide.', 'Ungültige Anfrage.'],
+    'Si è verificato un problema, riprova.': ['Something went wrong, please try again.', 'Ha ocurrido un problema, inténtalo de nuevo.', 'Un problème est survenu, réessayez.', 'Es ist ein Problem aufgetreten, versuch es noch einmal.']
+  };
+  var ETA = { // "6 anni" nelle altre lingue
+    en: function (n) { return n + (n === 1 ? ' year old' : ' years old'); },
+    es: function (n) { return n + (n === 1 ? ' año' : ' años'); },
+    fr: function (n) { return n + (n === 1 ? ' an' : ' ans'); },
+    de: function (n) { return n + (n === 1 ? ' Jahr' : ' Jahre'); }
+  };
+  var GIORNI_L = {
+    en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    es: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
+    fr: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
+    de: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag']
+  };
+  var MESI_L = {
+    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+    fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
+    de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
+  };
+
+  // Traduce un testo italiano; {segnaposto} sostituiti in un solo passaggio (i valori non si rileggono).
+  function t(italiano, valori) {
+    var voce = lingua !== 'it' ? TRAD[italiano] : null;
+    var testo = voce && voce[POSTO[lingua]] ? voce[POSTO[lingua]] : italiano;
+    if (!valori) return testo;
+    return testo.replace(/\{(\w+)\}/g, function (tutto, k) { return valori[k] !== undefined ? valori[k] : tutto; });
+  }
+  // Un errore arriva in italiano dal server o dal modulo; qui lo si dice nella lingua della pagina.
+  function messaggioErrore(e) {
+    var m = e && e.message ? e.message : '';
+    if (lingua === 'it') return m;
+    return TRAD[m] ? t(m) : t('Si è verificato un problema, riprova.');
+  }
+  function etaTesto(eta) {
+    if (lingua === 'it') return eta + ' anni';
+    var n = parseInt(String(eta).replace(/\D/g, ''), 10);
+    return isNaN(n) ? String(eta) : ETA[lingua](n);
+  }
 
   function el(tag, attrs, figli) {
     var n = document.createElement(tag);
@@ -112,20 +242,31 @@
   var DECORO = { matrimonio: '💍 🤍 💐', halloween: '🎃 👻 🦇', natale: '🎄 ⭐ 🎁', carnevale: '🎭 🎉 🎈', festa: '🎈 🎉 🎂' };
   function titolo(d, tipo) {
     var nome = d.festeggiato || '';
-    if (tipo === 'matrimonio') return d.sposi ? d.sposi + ' si sposano!' : 'Ci sposiamo!';
+    if (tipo === 'matrimonio') return d.sposi ? t('{sposi} si sposano!', { sposi: d.sposi }) : t('Ci sposiamo!');
     if (/compleanno/i.test(d.evento || '')) {
-      var t = nome ? 'La festa di compleanno di ' + nome : 'Una festa di compleanno';
-      return t;
+      var tt = nome ? t('La festa di compleanno di {nome}', { nome: nome }) : t('Una festa di compleanno');
+      return tt;
     }
-    if (tipo === 'natale') return 'La festa di Natale';
-    if (tipo === 'halloween') return 'La festa di Halloween';
-    if (tipo === 'carnevale') return 'La festa di Carnevale';
-    return nome ? 'La festa di ' + nome : 'Una festa speciale';
+    if (tipo === 'natale') return t('La festa di Natale');
+    if (tipo === 'halloween') return t('La festa di Halloween');
+    if (tipo === 'carnevale') return t('La festa di Carnevale');
+    return nome ? t('La festa di {nome}', { nome: nome }) : t('Una festa speciale');
   }
   function dataParti(iso) {
     var p = iso.split('-').map(Number);
     var d = new Date(p[0], p[1] - 1, p[2]);
-    return { y: p[0], m: p[1], g: p[2], giornoSett: GIORNI[d.getDay()], mese: MESI[p[1] - 1] };
+    return { y: p[0], m: p[1], g: p[2], dow: d.getDay(), giornoSett: GIORNI[d.getDay()], mese: MESI[p[1] - 1] };
+  }
+  // La data per intero nella lingua della pagina: "sabato 24 ottobre 2026" (l'italiano si scrive con le
+  // maiuscole dal CSS), "Saturday 24 October 2026", "Sábado 24 de octubre de 2026", "Samedi 24 octobre 2026",
+  // "Samstag, 24. Oktober 2026".
+  function dataTesto(dt) {
+    if (lingua === 'it') return dt.giornoSett + ' ' + dt.g + ' ' + dt.mese + ' ' + dt.y;
+    var g = GIORNI_L[lingua][dt.dow], m = MESI_L[lingua][dt.m - 1];
+    if (lingua === 'es') return g + ' ' + dt.g + ' de ' + m + ' de ' + dt.y;
+    if (lingua === 'fr') return g + ' ' + (dt.g === 1 ? '1er' : dt.g) + ' ' + m + ' ' + dt.y;
+    if (lingua === 'de') return g + ', ' + dt.g + '. ' + m + ' ' + dt.y;
+    return g + ' ' + dt.g + ' ' + m + ' ' + dt.y;
   }
   function orarioParti(s) {
     var m = /(\d{1,2})\s*[:.]\s*(\d{2})/.exec(s || '');
@@ -135,33 +276,78 @@
     return [d.nome_location, [d.via, d.cap, d.citta].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
   }
 
+  // Cio' che la persona ha gia' scritto: cambiando lingua la pagina si ridisegna senza perderlo.
+  var dati = null;
+  var S = null;
+  function nuovoStato() { return { stato: null, nome: '', tel: '', adulti: 1, bambini: 0, fatto: null }; }
+
+  // L'immagine dell'invito a tema e' scritta dal server nella lingua della cliente: se chi guarda ha
+  // scelto un'altra lingua, la si chiede in quella.
+  function urlImmagine(d) {
+    var u = d.invito_immagine_url;
+    if (!u || lingua === (linguaInvito || 'it')) return u;
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'lang=' + lingua;
+  }
+
+  function selettoreLingua() {
+    var sel = el('select', { 'aria-label': t('Lingua') });
+    LINGUE.forEach(function (l) {
+      var o = el('option', { value: l[0], testo: l[1] });
+      if (l[0] === lingua) o.setAttribute('selected', 'selected');
+      sel.appendChild(o);
+    });
+    sel.value = lingua;
+    sel.addEventListener('change', function () {
+      var nuova = valida(sel.value);
+      if (!nuova) return;
+      lingua = nuova;
+      linguaScelta = nuova;
+      try {
+        var q = new URLSearchParams(location.search);
+        q.set('lang', nuova);
+        history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
+      } catch (e) {}
+      if (dati) pagina(dati); else disegnaMessaggio();
+    });
+    return el('div', { class: 'lingua' }, [sel]);
+  }
+
+  function applicaLingua() {
+    document.documentElement.setAttribute('lang', lingua);
+    document.title = t('Sei invitato! — Greta Animazione e Allestimenti');
+  }
+
   function pagina(d) {
+    dati = d;
+    applicaLingua();
     var tipo = tipoFesta(d);
     document.body.className = 'tema-' + tipo;
     var dt = dataParti(d.data);
     var inizio = orarioParti(d.orario_inizio);
     var luogo = luogoTesto(d);
     app.innerHTML = '';
+    app.appendChild(selettoreLingua());
     app.appendChild(el('div', { class: 'marchio', testo: 'GRETA ANIMAZIONE E ALLESTIMENTI' }));
 
     // Invito a tema (lo stesso che si genera in Greta Staff): l'immagine contiene gia' nome, data, ora e luogo.
-    var soloImmagine = !!d.invito_immagine_url && !d.locandina_url;
-    var mappa = luogo ? el('a', { class: 'mappa', target: '_blank', rel: 'noopener', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([d.nome_location, d.via, d.cap, d.citta].filter(Boolean).join(' ')), testo: '📍 Apri la mappa' }) : null;
+    var immagine = urlImmagine(d);
+    var soloImmagine = !!immagine && !d.locandina_url;
+    var mappa = luogo ? el('a', { class: 'mappa', target: '_blank', rel: 'noopener', href: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([d.nome_location, d.via, d.cap, d.citta].filter(Boolean).join(' ')), testo: t('📍 Apri la mappa') }) : null;
     var invito;
     if (soloImmagine) {
       invito = el('div', { class: 'invito' }, [
-        el('img', { class: 'locandina', src: d.invito_immagine_url, alt: 'Il tuo invito' }),
+        el('img', { class: 'locandina', src: immagine, alt: t('Il tuo invito') }),
         mappa ? el('div', { class: 'dato' }, [mappa]) : null,
         d.messaggio ? el('div', { class: 'messaggio', testo: d.messaggio }) : null
       ]);
     } else invito = el('div', { class: 'invito' }, [
-      d.locandina_url ? el('img', { class: 'locandina', src: d.locandina_url, alt: 'Locandina dell’invito' }) : el('div', { class: 'fascia', testo: DECORO[tipo] }),
-      el('div', { class: 'sei', testo: 'Sei invitato!' }),
-      el('h1', { testo: titolo(d, tipo) + ((d.eta && /compleanno/i.test(d.evento || '')) ? ' · ' + d.eta + ' anni' : '') }),
+      d.locandina_url ? el('img', { class: 'locandina', src: d.locandina_url, alt: t('Locandina dell’invito') }) : el('div', { class: 'fascia', testo: DECORO[tipo] }),
+      el('div', { class: 'sei', testo: t('Sei invitato!') }),
+      el('h1', { testo: titolo(d, tipo) + ((d.eta && /compleanno/i.test(d.evento || '')) ? ' · ' + etaTesto(d.eta) : '') }),
       el('div', { class: 'separatore' }),
       el('div', { class: 'dato' }, [
-        el('div', { class: 'grande', testo: dt.giornoSett + ' ' + dt.g + ' ' + dt.mese + ' ' + dt.y }),
-        d.orario_inizio ? el('div', { class: 'piccolo', testo: 'dalle ' + d.orario_inizio + (d.orario_fine ? ' alle ' + d.orario_fine : '') }) : null
+        el('div', { class: 'grande', testo: dataTesto(dt) }),
+        d.orario_inizio ? el('div', { class: 'piccolo', testo: d.orario_fine ? t('dalle {a} alle {b}', { a: d.orario_inizio, b: d.orario_fine }) : t('dalle {a}', { a: d.orario_inizio }) }) : null
       ]),
       luogo ? el('div', { class: 'dato' }, [
         el('div', { class: 'piccolo', testo: luogo }),
@@ -173,16 +359,18 @@
 
     var box = el('div', { class: 'conferma-box' });
     app.appendChild(box);
-    modulo(box, d, dt, inizio, luogo, tipo);
+    if (!S) S = nuovoStato();
+    if (S.fatto) grazie(box, d, dt, inizio, luogo, S.fatto.stato, S.fatto.nome);
+    else modulo(box, d, dt, inizio, luogo, tipo);
   }
 
   // Un contatore con - e + (adulti, bambini).
-  function contatore(etichetta, iniziale) {
+  function contatore(etichetta, iniziale, alCambio) {
     var valore = iniziale;
     var numero = el('span', { class: 'numero', testo: String(valore), 'aria-live': 'polite' });
-    function cambia(di) { valore = Math.max(0, Math.min(20, valore + di)); numero.textContent = String(valore); }
-    var meno = el('button', { type: 'button', testo: '−', 'aria-label': 'Uno in meno: ' + etichetta });
-    var piu = el('button', { type: 'button', testo: '+', 'aria-label': 'Uno in più: ' + etichetta });
+    function cambia(di) { valore = Math.max(0, Math.min(20, valore + di)); numero.textContent = String(valore); alCambio(valore); }
+    var meno = el('button', { type: 'button', testo: '−', 'aria-label': t('Uno in meno: {chi}', { chi: etichetta }) });
+    var piu = el('button', { type: 'button', testo: '+', 'aria-label': t('Uno in più: {chi}', { chi: etichetta }) });
     meno.addEventListener('click', function () { cambia(-1); });
     piu.addEventListener('click', function () { cambia(1); });
     return {
@@ -194,15 +382,19 @@
   // Prima si sceglie "Confermo" o "Non potrò esserci", poi compaiono le domande.
   function modulo(box, d, dt, inizio, luogo, tipo) {
     box.innerHTML = '';
-    var nome = el('input', { type: 'text', autocomplete: 'name', maxlength: '100', placeholder: 'Nome e cognome' });
-    var tel = el('input', { type: 'tel', autocomplete: 'tel', maxlength: '40', placeholder: 'Il tuo numero di cellulare' });
-    var adulti = contatore('Adulti', 1);
-    var bambini = contatore('Bambini', 0);
-    var si = el('button', { type: 'button', class: 'pulsante si', testo: 'Confermo, ci sarò 🎉', 'aria-pressed': 'false' });
-    var no = el('button', { type: 'button', class: 'pulsante no', testo: 'Non potrò esserci', 'aria-pressed': 'false' });
+    var nome = el('input', { type: 'text', autocomplete: 'name', maxlength: '100', placeholder: t('Nome e cognome') });
+    var tel = el('input', { type: 'tel', autocomplete: 'tel', maxlength: '40', placeholder: t('Il tuo numero di cellulare') });
+    nome.value = S.nome; tel.value = S.tel;
+    nome.addEventListener('input', function () { S.nome = nome.value; });
+    tel.addEventListener('input', function () { S.tel = tel.value; });
+    var adulti = contatore(t('Adulti'), S.adulti, function (v) { S.adulti = v; });
+    var bambini = contatore(t('Bambini'), S.bambini, function (v) { S.bambini = v; });
+    var si = el('button', { type: 'button', class: 'pulsante si', testo: t('Confermo, ci sarò 🎉'), 'aria-pressed': 'false' });
+    var no = el('button', { type: 'button', class: 'pulsante no', testo: t('Non potrò esserci'), 'aria-pressed': 'false' });
     var domande = el('div', {});
 
     function mostra(stato) {
+      S.stato = stato;
       var confermo = stato === 'confermato';
       si.className = 'pulsante si' + (confermo ? ' scelto' : '');
       no.className = 'pulsante no' + (confermo ? '' : ' scelto');
@@ -210,35 +402,36 @@
       no.setAttribute('aria-pressed', String(!confermo));
       domande.innerHTML = '';
       var errore = el('div', { class: 'errore', role: 'alert' });
-      var invia = el('button', { type: 'button', class: 'pulsante si invia', testo: confermo ? 'Invia la conferma' : 'Invia la risposta' });
+      var invia = el('button', { type: 'button', class: 'pulsante si invia', testo: confermo ? t('Invia la conferma') : t('Invia la risposta') });
       invia.addEventListener('click', function () {
         errore.textContent = '';
-        if (confermo && adulti.valore() + bambini.valore() === 0) { errore.textContent = 'Scrivi quanti sarete.'; return; }
-        if (!nome.value.trim()) { errore.textContent = 'Scrivi il tuo nome.'; return; }
-        if (confermo && tel.value.replace(/\D/g, '').length < 8) { errore.textContent = 'Scrivi il tuo numero di cellulare.'; return; }
+        if (confermo && adulti.valore() + bambini.valore() === 0) { errore.textContent = t('Scrivi quanti sarete.'); return; }
+        if (!nome.value.trim()) { errore.textContent = t('Scrivi il tuo nome.'); return; }
+        if (confermo && tel.value.replace(/\D/g, '').length < 8) { errore.textContent = t('Scrivi il tuo numero di cellulare.'); return; }
         invia.disabled = si.disabled = no.disabled = true;
         var dati = { nome: nome.value, telefono: tel.value, stato: stato };
         if (confermo) { dati.adulti = adulti.valore(); dati.bambini = bambini.valore(); dati.persone = adulti.valore() + bambini.valore(); }
         chiama('rispondi', dati)
-          .then(function () { grazie(box, d, dt, inizio, luogo, stato, nome.value.trim()); })
-          .catch(function (e) { errore.textContent = e.message; invia.disabled = si.disabled = no.disabled = false; });
+          .then(function () { S.fatto = { stato: stato, nome: nome.value.trim() }; grazie(box, d, dt, inizio, luogo, stato, nome.value.trim()); })
+          .catch(function (e) { errore.textContent = messaggioErrore(e); invia.disabled = si.disabled = no.disabled = false; });
       });
       if (confermo) {
-        domande.appendChild(el('div', { class: 'quanti-titolo', testo: 'Quanti sarete?' }));
+        domande.appendChild(el('div', { class: 'quanti-titolo', testo: t('Quanti sarete?') }));
         domande.appendChild(el('div', { class: 'quanti' }, [adulti.nodo, bambini.nodo]));
       }
-      domande.appendChild(el('label', { testo: 'Nome' })); domande.appendChild(nome);
-      domande.appendChild(el('label', { testo: confermo ? 'Cellulare' : 'Cellulare (se vuoi)' })); domande.appendChild(tel);
+      domande.appendChild(el('label', { testo: t('Nome') })); domande.appendChild(nome);
+      domande.appendChild(el('label', { testo: confermo ? t('Cellulare') : t('Cellulare (se vuoi)') })); domande.appendChild(tel);
       domande.appendChild(invia);
       domande.appendChild(errore);
     }
     si.addEventListener('click', function () { mostra('confermato'); });
     no.addEventListener('click', function () { mostra('rifiutato'); });
 
-    box.appendChild(el('h2', { testo: 'Conferma o rifiuta la tua presenza' }));
-    box.appendChild(el('p', { class: 'sotto', testo: 'Chi ti ha invitato potrà organizzarsi al meglio.' }));
+    box.appendChild(el('h2', { testo: t('Conferma o rifiuta la tua presenza') }));
+    box.appendChild(el('p', { class: 'sotto', testo: t('Chi ti ha invitato potrà organizzarsi al meglio.') }));
     box.appendChild(el('div', { class: 'scelte' }, [si, no]));
     box.appendChild(domande);
+    if (S.stato) mostra(S.stato);
   }
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -249,16 +442,16 @@
     if (stato === 'rifiutato') {
       box.appendChild(el('div', { class: 'grazie no' }, [
         el('div', { class: 'icona', testo: '💌' }),
-        el('p', { testo: 'Grazie ' + nome + ', ti ringraziamo di averci avvisato. Peccato, ci mancherai!' })
+        el('p', { testo: t('Grazie {nome}, ti ringraziamo di averci avvisato. Peccato, ci mancherai!', { nome: nome }) })
       ]));
-      var cambia = el('button', { type: 'button', class: 'piccolo-link', testo: 'Ho cambiato idea: ci sarò' });
-      cambia.addEventListener('click', function () { modulo(box, d, dt, inizio, luogo, 'festa'); });
+      var cambia = el('button', { type: 'button', class: 'piccolo-link', testo: t('Ho cambiato idea: ci sarò') });
+      cambia.addEventListener('click', function () { S = nuovoStato(); modulo(box, d, dt, inizio, luogo, 'festa'); });
       box.appendChild(cambia);
       return;
     }
     box.appendChild(el('div', { class: 'grazie' }, [
       el('div', { class: 'icona', testo: '✓' }),
-      el('p', { testo: 'Perfetto ' + nome + ', ti aspettiamo! La tua presenza è confermata.' })
+      el('p', { testo: t('Perfetto {nome}, ti aspettiamo! La tua presenza è confermata.', { nome: nome }) })
     ]));
     var titoloEv = titolo(d, tipoFesta(d));
     var h = inizio ? inizio.h : 10, m = inizio ? inizio.min : 0;
@@ -267,14 +460,14 @@
     var inizioStr = stampaData(dt, h, m), fineStr = stampaData(dt, Math.min(hf, 23), mf);
     var urlGoogle = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(titoloEv) +
       '&dates=' + inizioStr + '/' + fineStr + (luogo ? '&location=' + encodeURIComponent(luogo) : '') +
-      '&details=' + encodeURIComponent('Invito di Greta Animazione e Allestimenti');
-    var bGoogle = el('a', { class: 'primario', href: urlGoogle, target: '_blank', rel: 'noopener', testo: '📅 Aggiungi al calendario (Google)' });
-    var bIcs = el('button', { type: 'button', testo: '🍎 Aggiungi al calendario (iPhone e altri)' });
+      '&details=' + encodeURIComponent(t('Invito di Greta Animazione e Allestimenti'));
+    var bGoogle = el('a', { class: 'primario', href: urlGoogle, target: '_blank', rel: 'noopener', testo: t('📅 Aggiungi al calendario (Google)') });
+    var bIcs = el('button', { type: 'button', testo: t('🍎 Aggiungi al calendario (iPhone e altri)') });
     bIcs.addEventListener('click', function () {
       var righe = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Greta Animazione e Allestimenti//Invito//IT', 'BEGIN:VEVENT',
         'UID:' + token + '@gretaanimazione.com', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d{3}/g, ''),
         'DTSTART:' + inizioStr, 'DTEND:' + fineStr, 'SUMMARY:' + titoloEv.replace(/[,;]/g, ' '),
-        luogo ? 'LOCATION:' + luogo.replace(/[,;]/g, ' ') : '', 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Domani: ' + titoloEv.replace(/[,;]/g, ' '), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR']
+        luogo ? 'LOCATION:' + luogo.replace(/[,;]/g, ' ') : '', 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:' + t('Domani: {titolo}', { titolo: titoloEv.replace(/[,;]/g, ' ') }), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR']
         .filter(Boolean).join('\r\n');
       var blob = new Blob([righe], { type: 'text/calendar;charset=utf-8' });
       var url = URL.createObjectURL(blob);
@@ -284,14 +477,33 @@
     box.appendChild(el('div', { class: 'calendario' }, [bGoogle, bIcs]));
   }
 
-  if (!/^[a-f0-9]{32}$/.test(token)) {
+  // Prima che arrivino i dati (o se l'invito non c'e') si vede solo un messaggio, con il selettore.
+  var messaggio = null; // { testo: 'italiano', errore: bool }
+  function disegnaMessaggio() {
+    applicaLingua();
     app.innerHTML = '';
-    app.appendChild(el('p', { class: 'errore', testo: 'Questo invito non è valido.' }));
+    app.appendChild(selettoreLingua());
+    app.appendChild(el('p', messaggio.errore ? { class: 'errore', testo: messaggioErrore({ message: messaggio.testo }) } : { style: 'text-align:center;', testo: t(messaggio.testo) }));
+  }
+
+  // Lingua di partenza: ?lang= o, in mancanza, quella del browser (finche' il server non dice quella dell'invito).
+  var linguaScelta = daIndirizzo();
+  lingua = linguaScelta || daBrowser() || 'it';
+  if (lingua !== 'it') { messaggio = { testo: 'Caricamento…', errore: false }; disegnaMessaggio(); }
+
+  if (!/^[a-f0-9]{32}$/.test(token)) {
+    messaggio = { testo: 'Questo invito non è valido.', errore: true };
+    disegnaMessaggio();
     return;
   }
-  chiama('leggi').then(pagina).catch(function (e) {
-    app.innerHTML = '';
-    app.appendChild(el('p', { class: 'errore', testo: e.message }));
+  chiama('leggi').then(function (d) {
+    linguaInvito = valida(d && d.lingua);
+    lingua = linguaScelta || linguaInvito || daBrowser() || 'it';
+    S = nuovoStato();
+    pagina(d);
+  }).catch(function (e) {
+    messaggio = { testo: e.message, errore: true };
+    disegnaMessaggio();
   });
 })();
 </script>

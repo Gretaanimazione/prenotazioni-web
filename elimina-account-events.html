@@ -61,39 +61,40 @@
   ul { padding-left: 20px; }
   a { color: var(--bordeaux); font-weight: 600; }
   .aggiornato { text-align: center; color: var(--testo-muto); font-size: 13px; }
+  .lingue { --lingua-colore: var(--bordeaux); --lingua-fuoco: var(--oro); }
 </style>
 </head>
 <body>
 <header>
   <span class="accento">Greta Events</span>
-  <h1>Elimina il tuo account</h1>
-  <p>Come cancellare l'account e i dati di Greta Events</p>
+  <h1 data-t="h1">Elimina il tuo account</h1>
+  <p data-t="sub">Come cancellare l'account e i dati di Greta Events</p>
 </header>
 <main>
 
   <section>
-    <h2>Dall'app</h2>
-    <p>
+    <h2 data-t="a_h">Dall'app</h2>
+    <p data-t="a_p">
       Apri Greta Events, vai nel <strong>Profilo</strong> e premi <strong>"Elimina il mio
       account"</strong>. Confermi e l'account viene cancellato subito.
     </p>
   </section>
 
   <section>
-    <h2>Se non hai più l'app</h2>
-    <p>
+    <h2 data-t="n_h">Se non hai più l'app</h2>
+    <p data-t="n_p1">
       Scrivi a <a href="mailto:armenise.greta@gmail.com">armenise.greta@gmail.com</a> <strong>dall'indirizzo email con cui ti sei iscritta</strong>, con oggetto
       "Elimina il mio account Greta Events" (puoi usare il pulsante qui sotto). Cancelliamo
       l'account entro 30 giorni e ti confermiamo via email.
     </p>
-    <p>
+    <p data-t="n_p2">
       <a href="mailto:armenise.greta@gmail.com?subject=Elimina%20il%20mio%20account%20Greta%20Events&body=Vorrei%20eliminare%20il%20mio%20account%20Greta%20Events%20e%20i%20miei%20dati.">Scrivi la richiesta di cancellazione</a>
     </p>
   </section>
 
   <section>
-    <h2>Cosa viene cancellato</h2>
-    <p>
+    <h2 data-t="d_h">Cosa viene cancellato</h2>
+    <p data-t="d_p">
       L'account e i dati che hai inserito nell'app: nome, cognome, email, telefono, regione,
       prenotazioni, invitati, appunti, buoni e salvadanaio, chat e file allegati, identificativo per
       le notifiche.
@@ -101,15 +102,99 @@
   </section>
 
   <section>
-    <h2>Cosa possiamo conservare</h2>
-    <p>
+    <h2 data-t="c_h">Cosa possiamo conservare</h2>
+    <p data-t="c_p">
       Per le feste già prenotate e fatturate conserviamo i dati necessari per il tempo richiesto
       dalla legge, ad esempio fino a 10 anni per i documenti contabili e fiscali. Non li usiamo per
       altro. Dettagli nell'<a href="/privacy-events.html">informativa sulla privacy</a>.
     </p>
   </section>
 
-  <p class="aggiornato">Ultimo aggiornamento: 1 dicembre 2026</p>
+  <p class="aggiornato" data-t="agg">Ultimo aggiornamento: 1 dicembre 2026</p>
 </main>
+<script>
+window.TRADUZIONI_PAGINA = {
+ "_titolo": [
+  "Delete your account — Greta Events",
+  "Elimina tu cuenta — Greta Events",
+  "Supprimez votre compte — Greta Events",
+  "Lösche dein Konto — Greta Events"
+ ],
+ "h1": [
+  "Delete your account",
+  "Elimina tu cuenta",
+  "Supprimez votre compte",
+  "Lösche dein Konto"
+ ],
+ "sub": [
+  "How to delete your Greta Events account and data",
+  "Cómo borrar la cuenta y los datos de Greta Events",
+  "Comment supprimer votre compte et vos données Greta Events",
+  "So löschst du dein Greta-Events-Konto und deine Daten"
+ ],
+ "a_h": [
+  "From the app",
+  "Desde la app",
+  "Depuis l’application",
+  "In der App"
+ ],
+ "a_p": [
+  "Open Greta Events, go to your <strong>Profile</strong> and press <strong>“Delete my account”</strong>. Confirm and the account is deleted immediately.",
+  "Abre Greta Events, ve al <strong>Perfil</strong> y pulsa <strong>“Eliminar mi cuenta”</strong>. Confirmas y la cuenta se borra enseguida.",
+  "Ouvrez Greta Events, allez dans le <strong>Profil</strong> et appuyez sur <strong>« Supprimer mon compte »</strong>. Vous confirmez et le compte est supprimé immédiatement.",
+  "Öffne Greta Events, geh ins <strong>Profil</strong> und tippe auf <strong>„Mein Konto löschen“</strong>. Du bestätigst und das Konto wird sofort gelöscht."
+ ],
+ "n_h": [
+  "If you no longer have the app",
+  "Si ya no tienes la app",
+  "Si vous n’avez plus l’application",
+  "Wenn du die App nicht mehr hast"
+ ],
+ "n_p1": [
+  "Write to <a href=\"mailto:armenise.greta@gmail.com\">armenise.greta@gmail.com</a> <strong>from the email address you signed up with</strong>, with the subject “Elimina il mio account Greta Events” (Italian for “Delete my Greta Events account”; you can use the button below). We delete the account within 30 days and confirm it to you by email.",
+  "Escribe a <a href=\"mailto:armenise.greta@gmail.com\">armenise.greta@gmail.com</a> <strong>desde la dirección de correo con la que te registraste</strong>, con el asunto “Elimina il mio account Greta Events” (en italiano, “Eliminar mi cuenta de Greta Events”; puedes usar el botón de abajo). Borramos la cuenta en un plazo de 30 días y te lo confirmamos por correo.",
+  "Écrivez à <a href=\"mailto:armenise.greta@gmail.com\">armenise.greta@gmail.com</a> <strong>depuis l’adresse e-mail avec laquelle vous vous êtes inscrit(e)</strong>, avec pour objet « Elimina il mio account Greta Events » (en italien, « Supprimer mon compte Greta Events » ; vous pouvez utiliser le bouton ci-dessous). Nous supprimons le compte sous 30 jours et vous le confirmons par e-mail.",
+  "Schreib an <a href=\"mailto:armenise.greta@gmail.com\">armenise.greta@gmail.com</a> <strong>von der E-Mail-Adresse, mit der du dich angemeldet hast</strong>, mit dem Betreff „Elimina il mio account Greta Events“ (auf Italienisch für „Mein Greta-Events-Konto löschen“; du kannst die Schaltfläche unten benutzen). Wir löschen das Konto innerhalb von 30 Tagen und bestätigen dir das per E-Mail."
+ ],
+ "n_p2": [
+  "<a href=\"mailto:armenise.greta@gmail.com?subject=Elimina%20il%20mio%20account%20Greta%20Events&amp;body=Vorrei%20eliminare%20il%20mio%20account%20Greta%20Events%20e%20i%20miei%20dati.%0A%0AI%20would%20like%20to%20delete%20my%20Greta%20Events%20account%20and%20my%20data.\">Write the deletion request</a>",
+  "<a href=\"mailto:armenise.greta@gmail.com?subject=Elimina%20il%20mio%20account%20Greta%20Events&amp;body=Vorrei%20eliminare%20il%20mio%20account%20Greta%20Events%20e%20i%20miei%20dati.%0A%0AQuisiera%20eliminar%20mi%20cuenta%20de%20Greta%20Events%20y%20mis%20datos.\">Escribir la solicitud de eliminación</a>",
+  "<a href=\"mailto:armenise.greta@gmail.com?subject=Elimina%20il%20mio%20account%20Greta%20Events&amp;body=Vorrei%20eliminare%20il%20mio%20account%20Greta%20Events%20e%20i%20miei%20dati.%0A%0AJe%20souhaite%20supprimer%20mon%20compte%20Greta%20Events%20et%20mes%20donn%C3%A9es.\">Rédiger la demande de suppression</a>",
+  "<a href=\"mailto:armenise.greta@gmail.com?subject=Elimina%20il%20mio%20account%20Greta%20Events&amp;body=Vorrei%20eliminare%20il%20mio%20account%20Greta%20Events%20e%20i%20miei%20dati.%0A%0AIch%20m%C3%B6chte%20mein%20Greta-Events-Konto%20und%20meine%20Daten%20l%C3%B6schen.\">Löschantrag schreiben</a>"
+ ],
+ "d_h": [
+  "What is deleted",
+  "Qué se borra",
+  "Ce qui est supprimé",
+  "Was gelöscht wird"
+ ],
+ "d_p": [
+  "The account and the data you entered in the app: first name, last name, email, phone, region, bookings, guests, notes, vouchers and piggy bank, chats and attached files, notification identifier.",
+  "La cuenta y los datos que has introducido en la app: nombre, apellidos, correo electrónico, teléfono, región, reservas, invitados, notas, bonos y hucha, chats y archivos adjuntos, identificador para las notificaciones.",
+  "Le compte et les données que vous avez saisies dans l’application : prénom, nom, e-mail, téléphone, région, réservations, invités, notes, bons et tirelire, chats et fichiers joints, identifiant pour les notifications.",
+  "Das Konto und die Daten, die du in der App eingegeben hast: Vorname, Nachname, E-Mail, Telefon, Region, Buchungen, Gäste, Notizen, Gutscheine und Sparschwein, Chats und angehängte Dateien, Kennung für die Benachrichtigungen."
+ ],
+ "c_h": [
+  "What we may keep",
+  "Qué podemos conservar",
+  "Ce que nous pouvons conserver",
+  "Was wir aufbewahren dürfen"
+ ],
+ "c_p": [
+  "For parties already booked and invoiced we keep the data needed for the period required by law, for example up to 10 years for accounting and tax documents. We do not use them for anything else. Details in the <a href=\"/privacy-events.html\">privacy policy</a>.",
+  "Para las fiestas ya reservadas y facturadas conservamos los datos necesarios durante el tiempo exigido por la ley, por ejemplo hasta 10 años para los documentos contables y fiscales. No los usamos para nada más. Detalles en la <a href=\"/privacy-events.html\">política de privacidad</a>.",
+  "Pour les fêtes déjà réservées et facturées, nous conservons les données nécessaires pendant la durée exigée par la loi, par exemple jusqu’à 10 ans pour les documents comptables et fiscaux. Nous ne les utilisons pour rien d’autre. Détails dans la <a href=\"/privacy-events.html\">politique de confidentialité</a>.",
+  "Für bereits gebuchte und in Rechnung gestellte Feiern bewahren wir die erforderlichen Daten so lange auf, wie das Gesetz es verlangt, zum Beispiel bis zu 10 Jahre für Buchhaltungs- und Steuerunterlagen. Wir verwenden sie für nichts anderes. Einzelheiten in der <a href=\"/privacy-events.html\">Datenschutzerklärung</a>."
+ ],
+ "agg": [
+  "Last updated: 1 December 2026",
+  "Última actualización: 1 de diciembre de 2026",
+  "Dernière mise à jour : 1er décembre 2026",
+  "Zuletzt aktualisiert: 1. Dezember 2026"
+ ]
+};
+</script>
+<script src="/lingua-pagine-clienti.js"></script>
+<script>GretaLingua.inizia();</script>
 </body>
 </html>

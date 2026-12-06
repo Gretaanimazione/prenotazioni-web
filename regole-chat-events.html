@@ -61,19 +61,20 @@
   ul { padding-left: 20px; }
   a { color: var(--bordeaux); font-weight: 600; }
   .aggiornato { text-align: center; color: var(--testo-muto); font-size: 13px; }
+  .lingue { --lingua-colore: var(--bordeaux); --lingua-fuoco: var(--oro); }
 </style>
 </head>
 <body>
 <header>
   <span class="accento">Greta Events</span>
-  <h1>Regole della chat</h1>
-  <p>Come si sta insieme nella chat di una festa</p>
+  <h1 data-t="h1">Regole della chat</h1>
+  <p data-t="sub">Come si sta insieme nella chat di una festa</p>
 </header>
 <main>
 
   <section>
-    <h2>A cosa serve</h2>
-    <p>
+    <h2 data-t="a_h">A cosa serve</h2>
+    <p data-t="a_p">
       La chat di Greta Events serve a organizzare e vivere la festa con l'operatrice che ti viene
       affidata: orari, indirizzo, posizione il giorno stesso, foto e piccoli imprevisti. Si apre due
       giorni prima della festa e si chiude un'ora dopo la fine.
@@ -81,47 +82,185 @@
   </section>
 
   <section>
-    <h2>Cosa chiediamo a tutti</h2>
+    <h2 data-t="c_h">Cosa chiediamo a tutti</h2>
     <ul>
-      <li>Essere gentili e rispettosi, come in una festa vera.</li>
-      <li>Niente parole offensive, volgari, minacce o prese in giro.</li>
-      <li>Niente molestie, messaggi a sfondo sessuale, violenti o discriminatori.</li>
-      <li>Niente pubblicità, messaggi ripetuti o argomenti che non c'entrano con la festa.</li>
-      <li>Foto e video solo della festa. Non mandare immagini di altre persone, soprattutto di bambini, senza il permesso dei genitori.</li>
-      <li>Per la tua sicurezza, l'operatrice non condivide il suo numero di telefono. Per qualsiasi problema scrivi o chiama Greta.</li>
+      <li data-t="c1">Essere gentili e rispettosi, come in una festa vera.</li>
+      <li data-t="c2">Niente parole offensive, volgari, minacce o prese in giro.</li>
+      <li data-t="c3">Niente molestie, messaggi a sfondo sessuale, violenti o discriminatori.</li>
+      <li data-t="c4">Niente pubblicità, messaggi ripetuti o argomenti che non c'entrano con la festa.</li>
+      <li data-t="c5">Foto e video solo della festa. Non mandare immagini di altre persone, soprattutto di bambini, senza il permesso dei genitori.</li>
+      <li data-t="c6">Per la tua sicurezza, l'operatrice non condivide il suo numero di telefono. Per qualsiasi problema scrivi o chiama Greta.</li>
     </ul>
   </section>
 
   <section>
-    <h2>Se qualcosa non va</h2>
-    <p>
+    <h2 data-t="s_h">Se qualcosa non va</h2>
+    <p data-t="s_p">
       In ogni chat trovi il tasto <strong>"Segnala o blocca"</strong>. Puoi anche tenere premuto un
       messaggio dell'altra persona per segnalarlo.
     </p>
     <ul>
-      <li><strong>Segnala:</strong> scegli cosa non va e Greta riceve subito un avviso. Legge la segnalazione e risponde il prima possibile, di norma entro un giorno.</li>
-      <li><strong>Blocca:</strong> la chat si ferma e nessuno dei due può più scrivere. Greta viene avvisata e ti aiuta, per esempio affidando la festa a un'altra operatrice.</li>
+      <li data-t="s1"><strong>Segnala:</strong> scegli cosa non va e Greta riceve subito un avviso. Legge la segnalazione e risponde il prima possibile, di norma entro un giorno.</li>
+      <li data-t="s2"><strong>Blocca:</strong> la chat si ferma e nessuno dei due può più scrivere. Greta viene avvisata e ti aiuta, per esempio affidando la festa a un'altra operatrice.</li>
     </ul>
   </section>
 
   <section>
-    <h2>Chi può leggere la chat</h2>
-    <p>
+    <h2 data-t="l_h">Chi può leggere la chat</h2>
+    <p data-t="l_p">
       Per assistenza e sicurezza, Greta può leggere le chat delle feste. Maggiori dettagli
       nell'<a href="/privacy-events.html">informativa sulla privacy</a>.
     </p>
   </section>
 
   <section>
-    <h2>Cosa succede se le regole non vengono rispettate</h2>
-    <p>
+    <h2 data-t="r_h">Cosa succede se le regole non vengono rispettate</h2>
+    <p data-t="r_p1">
       Possiamo sospendere la chat, togliere i contenuti che non rispettano queste regole e, nei casi
       più gravi, chiudere l'account.
     </p>
-    <p>Domande? Scrivi a <a href="mailto:armenise.greta@gmail.com">armenise.greta@gmail.com</a>.</p>
+    <p data-t="r_p2">Domande? Scrivi a <a href="mailto:armenise.greta@gmail.com">armenise.greta@gmail.com</a>.</p>
   </section>
 
-  <p class="aggiornato">Ultimo aggiornamento: 1 dicembre 2026</p>
+  <p class="aggiornato" data-t="agg">Ultimo aggiornamento: 1 dicembre 2026</p>
 </main>
+<script>
+window.TRADUZIONI_PAGINA = {
+ "_titolo": [
+  "Chat rules — Greta Events",
+  "Normas del chat — Greta Events",
+  "Règles du chat — Greta Events",
+  "Chat-Regeln — Greta Events"
+ ],
+ "h1": [
+  "Chat rules",
+  "Normas del chat",
+  "Règles du chat",
+  "Chat-Regeln"
+ ],
+ "sub": [
+  "How we get along in a party chat",
+  "Cómo convivimos en el chat de una fiesta",
+  "Comment bien vivre ensemble dans le chat d’une fête",
+  "Wie wir im Chat einer Feier miteinander umgehen"
+ ],
+ "a_h": [
+  "What it’s for",
+  "Para qué sirve",
+  "À quoi il sert",
+  "Wofür er da ist"
+ ],
+ "a_p": [
+  "The Greta Events chat is for organising and enjoying the party with the entertainer assigned to you: times, address, location on the day, photos and small surprises. It opens two days before the party and closes one hour after it ends.",
+  "El chat de Greta Events sirve para organizar y vivir la fiesta con la animadora asignada: horarios, dirección, ubicación el mismo día, fotos y pequeños imprevistos. Se abre dos días antes de la fiesta y se cierra una hora después del final.",
+  "Le chat de Greta Events sert à organiser et à vivre la fête avec l’animatrice qui vous est attribuée : horaires, adresse, position le jour même, photos et petits imprévus. Il ouvre deux jours avant la fête et ferme une heure après la fin.",
+  "Der Chat von Greta Events dient dazu, die Feier mit deiner zugeteilten Animateurin zu planen und zu erleben: Zeiten, Adresse, Standort am Tag selbst, Fotos und kleine Überraschungen. Er öffnet zwei Tage vor der Feier und schließt eine Stunde nach dem Ende."
+ ],
+ "c_h": [
+  "What we ask of everyone",
+  "Lo que pedimos a todos",
+  "Ce que nous demandons à tous",
+  "Worum wir alle bitten"
+ ],
+ "c1": [
+  "Be kind and respectful, as at a real party.",
+  "Ser amables y respetuosos, como en una fiesta de verdad.",
+  "Être aimable et respectueux, comme dans une vraie fête.",
+  "Freundlich und respektvoll sein, wie auf einer echten Feier."
+ ],
+ "c2": [
+  "No offensive or vulgar language, threats or mockery.",
+  "Nada de palabras ofensivas o vulgares, amenazas ni burlas.",
+  "Pas de propos offensants ou vulgaires, de menaces ni de moqueries.",
+  "Keine beleidigenden oder vulgären Worte, Drohungen oder Spott."
+ ],
+ "c3": [
+  "No harassment, sexual, violent or discriminatory messages.",
+  "Nada de acoso ni mensajes sexuales, violentos o discriminatorios.",
+  "Pas de harcèlement ni de messages à caractère sexuel, violent ou discriminatoire.",
+  "Keine Belästigung und keine sexuellen, gewalttätigen oder diskriminierenden Nachrichten."
+ ],
+ "c4": [
+  "No advertising, repeated messages or topics unrelated to the party.",
+  "Nada de publicidad, mensajes repetidos ni temas ajenos a la fiesta.",
+  "Pas de publicité, de messages répétés ni de sujets sans rapport avec la fête.",
+  "Keine Werbung, wiederholten Nachrichten oder Themen, die nichts mit der Feier zu tun haben."
+ ],
+ "c5": [
+  "Photos and videos of the party only. Don’t send pictures of other people, especially children, without the parents’ permission.",
+  "Fotos y vídeos solo de la fiesta. No envíes imágenes de otras personas, sobre todo de niños, sin permiso de los padres.",
+  "Photos et vidéos de la fête uniquement. N’envoyez pas d’images d’autres personnes, surtout d’enfants, sans l’autorisation des parents.",
+  "Fotos und Videos nur von der Feier. Schick keine Bilder anderer Personen, vor allem von Kindern, ohne Erlaubnis der Eltern."
+ ],
+ "c6": [
+  "For your safety, the entertainer doesn’t share her phone number. For any problem, write to or call Greta.",
+  "Por tu seguridad, la animadora no comparte su número de teléfono. Ante cualquier problema, escribe o llama a Greta.",
+  "Pour votre sécurité, l’animatrice ne communique pas son numéro de téléphone. En cas de problème, écrivez ou téléphonez à Greta.",
+  "Zu deiner Sicherheit gibt die Animateurin ihre Telefonnummer nicht weiter. Bei Problemen schreib Greta oder ruf sie an."
+ ],
+ "s_h": [
+  "If something is wrong",
+  "Si algo no va bien",
+  "En cas de problème",
+  "Wenn etwas nicht stimmt"
+ ],
+ "s_p": [
+  "Every chat has a <strong>“Report or block”</strong> button. You can also press and hold a message from the other person to report it.",
+  "En cada chat tienes el botón <strong>“Denunciar o bloquear”</strong>. También puedes mantener pulsado un mensaje de la otra persona para denunciarlo.",
+  "Chaque chat comporte le bouton <strong>« Signaler ou bloquer »</strong>. Vous pouvez aussi maintenir appuyé un message de l’autre personne pour le signaler.",
+  "In jedem Chat gibt es die Taste <strong>„Melden oder blockieren“</strong>. Du kannst auch eine Nachricht der anderen Person gedrückt halten, um sie zu melden."
+ ],
+ "s1": [
+  "<strong>Report:</strong> choose what is wrong and Greta is alerted at once. She reads the report and replies as soon as possible, usually within a day.",
+  "<strong>Denunciar:</strong> elige qué va mal y Greta recibe un aviso enseguida. Lee la denuncia y responde lo antes posible, normalmente en un día.",
+  "<strong>Signaler :</strong> choisissez ce qui ne va pas et Greta est avertie immédiatement. Elle lit le signalement et répond dès que possible, en général sous un jour.",
+  "<strong>Melden:</strong> Wähl aus, was nicht stimmt, und Greta wird sofort benachrichtigt. Sie liest die Meldung und antwortet so bald wie möglich, in der Regel innerhalb eines Tages."
+ ],
+ "s2": [
+  "<strong>Block:</strong> the chat stops and neither of you can write any more. Greta is alerted and helps you, for example by giving the party to another entertainer.",
+  "<strong>Bloquear:</strong> el chat se detiene y ninguno de los dos puede escribir. Greta recibe un aviso y te ayuda, por ejemplo asignando la fiesta a otra animadora.",
+  "<strong>Bloquer :</strong> le chat s’arrête et aucun des deux ne peut plus écrire. Greta est avertie et vous aide, par exemple en confiant la fête à une autre animatrice.",
+  "<strong>Blockieren:</strong> Der Chat wird gestoppt und keiner von beiden kann mehr schreiben. Greta wird benachrichtigt und hilft dir, zum Beispiel indem eine andere Animateurin die Feier übernimmt."
+ ],
+ "l_h": [
+  "Who can read the chat",
+  "Quién puede leer el chat",
+  "Qui peut lire le chat",
+  "Wer den Chat lesen kann"
+ ],
+ "l_p": [
+  "For support and safety, Greta can read party chats. More details in the <a href=\"/privacy-events.html\">privacy policy</a>.",
+  "Por asistencia y seguridad, Greta puede leer los chats de las fiestas. Más detalles en la <a href=\"/privacy-events.html\">política de privacidad</a>.",
+  "Pour l’assistance et la sécurité, Greta peut lire les chats des fêtes. Plus de détails dans la <a href=\"/privacy-events.html\">politique de confidentialité</a>.",
+  "Für Hilfe und Sicherheit kann Greta die Chats der Feiern lesen. Mehr dazu in der <a href=\"/privacy-events.html\">Datenschutzerklärung</a>."
+ ],
+ "r_h": [
+  "What happens if the rules are broken",
+  "Qué pasa si no se respetan las normas",
+  "Que se passe-t-il si les règles ne sont pas respectées",
+  "Was passiert, wenn die Regeln nicht eingehalten werden"
+ ],
+ "r_p1": [
+  "We may suspend the chat, remove content that breaks these rules and, in the most serious cases, close the account.",
+  "Podemos suspender el chat, quitar los contenidos que incumplan estas normas y, en los casos más graves, cerrar la cuenta.",
+  "Nous pouvons suspendre le chat, retirer les contenus contraires à ces règles et, dans les cas les plus graves, fermer le compte.",
+  "Wir können den Chat sperren, regelwidrige Inhalte entfernen und in schweren Fällen das Konto schließen."
+ ],
+ "r_p2": [
+  "Questions? Write to <a href=\"mailto:armenise.greta@gmail.com\">armenise.greta@gmail.com</a>.",
+  "¿Preguntas? Escribe a <a href=\"mailto:armenise.greta@gmail.com\">armenise.greta@gmail.com</a>.",
+  "Des questions ? Écrivez à <a href=\"mailto:armenise.greta@gmail.com\">armenise.greta@gmail.com</a>.",
+  "Fragen? Schreib an <a href=\"mailto:armenise.greta@gmail.com\">armenise.greta@gmail.com</a>."
+ ],
+ "agg": [
+  "Last updated: 1 December 2026",
+  "Última actualización: 1 de diciembre de 2026",
+  "Dernière mise à jour : 1er décembre 2026",
+  "Zuletzt aktualisiert: 1. Dezember 2026"
+ ]
+};
+</script>
+<script src="/lingua-pagine-clienti.js"></script>
+<script>GretaLingua.inizia();</script>
 </body>
 </html>

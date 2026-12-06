@@ -61,42 +61,121 @@
   ul { padding-left: 20px; }
   a { color: var(--bordeaux); font-weight: 600; }
   .aggiornato { text-align: center; color: var(--testo-muto); font-size: 13px; }
+  .lingue { --lingua-colore: var(--bordeaux); --lingua-fuoco: var(--oro); }
 </style>
 </head>
 <body>
 <header>
   <span class="accento">Greta Events</span>
-  <h1>Assistenza</h1>
-  <p>Siamo qui per aiutarti con la tua festa e con l'app</p>
+  <h1 data-t="h1">Assistenza</h1>
+  <p data-t="sub">Siamo qui per aiutarti con la tua festa e con l'app</p>
 </header>
 <main>
 
   <section>
-    <h2>Contattaci</h2>
-    <p>
+    <h2 data-t="c_h">Contattaci</h2>
+    <p data-t="c_p1">
       Per una prenotazione, un pagamento, la chat o qualsiasi problema con l'app, scrivi a
       <a href="mailto:armenise.greta@gmail.com">armenise.greta@gmail.com</a>. Rispondiamo il prima possibile, di norma entro un giorno lavorativo.
     </p>
-    <p>
+    <p data-t="c_p2">
       Se sei già dentro l'app, nel <strong>Profilo</strong> trovi "Scrivi a Greta" e "Chiama Greta".
     </p>
   </section>
 
   <section>
-    <h2>Titolare dell'app</h2>
+    <h2 data-t="t_h">Titolare dell'app</h2>
     <p>Greta Armenise — Greta Animazione e Allestimenti.</p>
   </section>
 
   <section>
-    <h2>Pagine utili</h2>
+    <h2 data-t="u_h">Pagine utili</h2>
     <ul>
-      <li><a href="/privacy-events.html">Informativa sulla privacy</a></li>
-      <li><a href="/regole-chat-events.html">Regole della chat</a></li>
-      <li><a href="/elimina-account-events.html">Come eliminare il tuo account</a></li>
+      <li data-t="u1"><a href="/privacy-events.html">Informativa sulla privacy</a></li>
+      <li data-t="u2"><a href="/regole-chat-events.html">Regole della chat</a></li>
+      <li data-t="u3"><a href="/elimina-account-events.html">Come eliminare il tuo account</a></li>
     </ul>
   </section>
 
-  <p class="aggiornato">Ultimo aggiornamento: 1 dicembre 2026</p>
+  <p class="aggiornato" data-t="agg">Ultimo aggiornamento: 1 dicembre 2026</p>
 </main>
+<script>
+window.TRADUZIONI_PAGINA = {
+ "_titolo": [
+  "Support — Greta Events",
+  "Asistencia — Greta Events",
+  "Assistance — Greta Events",
+  "Support — Greta Events"
+ ],
+ "h1": [
+  "Support",
+  "Asistencia",
+  "Assistance",
+  "Support"
+ ],
+ "sub": [
+  "We’re here to help you with your party and the app",
+  "Estamos aquí para ayudarte con tu fiesta y con la app",
+  "Nous sommes là pour vous aider avec votre fête et l’application",
+  "Wir sind da, um dir bei deiner Feier und der App zu helfen"
+ ],
+ "c_h": [
+  "Contact us",
+  "Contáctanos",
+  "Contactez-nous",
+  "Kontakt"
+ ],
+ "c_p1": [
+  "For a booking, a payment, the chat or any problem with the app, write to <a href=\"mailto:armenise.greta@gmail.com\">armenise.greta@gmail.com</a>. We reply as soon as possible, usually within one working day.",
+  "Para una reserva, un pago, el chat o cualquier problema con la app, escribe a <a href=\"mailto:armenise.greta@gmail.com\">armenise.greta@gmail.com</a>. Respondemos lo antes posible, normalmente en un día laborable.",
+  "Pour une réservation, un paiement, le chat ou tout problème avec l’application, écrivez à <a href=\"mailto:armenise.greta@gmail.com\">armenise.greta@gmail.com</a>. Nous répondons dès que possible, en général sous un jour ouvré.",
+  "Bei Fragen zu einer Buchung, einer Zahlung, dem Chat oder bei jedem Problem mit der App schreib an <a href=\"mailto:armenise.greta@gmail.com\">armenise.greta@gmail.com</a>. Wir antworten so bald wie möglich, in der Regel innerhalb eines Werktags."
+ ],
+ "c_p2": [
+  "If you are already in the app, in the <strong>Profile</strong> you will find “Write to Greta” and “Call Greta”.",
+  "Si ya estás dentro de la app, en el <strong>Perfil</strong> encontrarás “Escribir a Greta” y “Llamar a Greta”.",
+  "Si vous êtes déjà dans l’application, dans le <strong>Profil</strong> vous trouverez « Écrire à Greta » et « Appeler Greta ».",
+  "Wenn du schon in der App bist, findest du im <strong>Profil</strong> „Greta schreiben“ und „Greta anrufen“."
+ ],
+ "t_h": [
+  "App owner",
+  "Titular de la app",
+  "Titulaire de l’application",
+  "Betreiberin der App"
+ ],
+ "u_h": [
+  "Useful pages",
+  "Páginas útiles",
+  "Pages utiles",
+  "Nützliche Seiten"
+ ],
+ "u1": [
+  "<a href=\"/privacy-events.html\">Privacy policy</a>",
+  "<a href=\"/privacy-events.html\">Política de privacidad</a>",
+  "<a href=\"/privacy-events.html\">Politique de confidentialité</a>",
+  "<a href=\"/privacy-events.html\">Datenschutzerklärung</a>"
+ ],
+ "u2": [
+  "<a href=\"/regole-chat-events.html\">Chat rules</a>",
+  "<a href=\"/regole-chat-events.html\">Normas del chat</a>",
+  "<a href=\"/regole-chat-events.html\">Règles du chat</a>",
+  "<a href=\"/regole-chat-events.html\">Chat-Regeln</a>"
+ ],
+ "u3": [
+  "<a href=\"/elimina-account-events.html\">How to delete your account</a>",
+  "<a href=\"/elimina-account-events.html\">Cómo eliminar tu cuenta</a>",
+  "<a href=\"/elimina-account-events.html\">Comment supprimer votre compte</a>",
+  "<a href=\"/elimina-account-events.html\">So löschst du dein Konto</a>"
+ ],
+ "agg": [
+  "Last updated: 1 December 2026",
+  "Última actualización: 1 de diciembre de 2026",
+  "Dernière mise à jour : 1er décembre 2026",
+  "Zuletzt aktualisiert: 1. Dezember 2026"
+ ]
+};
+</script>
+<script src="/lingua-pagine-clienti.js"></script>
+<script>GretaLingua.inizia();</script>
 </body>
 </html>

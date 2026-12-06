@@ -53,10 +53,221 @@
   .avviso-negativo strong { display: block; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 1px; text-transform: uppercase; color: var(--errore); margin-bottom: 4px; }
   .avviso-negativo span { font-size: 14.5px; line-height: 1.5; color: var(--cioccolato-scuro); }
   .nascosto { display: none; }
+  .lingue { --lingua-colore: var(--verde-scuro); --lingua-sul-colore: #fff; --lingua-fuoco: var(--oro); padding-top: 14px; }
 </style>
 </head>
 <body>
 <main id="app"><p style="text-align:center;">Caricamento…</p></main>
+<script>
+window.TRADUZIONI_FEEDBACK = {
+ "Caricamento…": [
+  "Loading…",
+  "Cargando…",
+  "Chargement…",
+  "Wird geladen…"
+ ],
+ "Link non valido.": [
+  "Invalid link.",
+  "Enlace no válido.",
+  "Lien non valide.",
+  "Ungültiger Link."
+ ],
+ "Questionario negativo": [
+  "Negative feedback form",
+  "Formulario de opinión negativa",
+  "Questionnaire d’avis négatif",
+  "Fragebogen für negative Rückmeldungen"
+ ],
+ "Se vuoi fare una recensione positiva, chiudi questo questionario e clicca l'altro link nel messaggio di Greta.": [
+  "If you want to leave a positive review, close this questionnaire and click the other link in Greta’s message.",
+  "Si quieres dejar una reseña positiva, cierra este cuestionario y haz clic en el otro enlace del mensaje de Greta.",
+  "Si vous souhaitez laisser un avis positif, fermez ce questionnaire et cliquez sur l’autre lien dans le message de Greta.",
+  "Wenn du eine positive Bewertung abgeben möchtest, schließe diesen Fragebogen und klick auf den anderen Link in Gretas Nachricht."
+ ],
+ "Com'è andata la festa?": [
+  "How did the party go?",
+  "¿Qué tal fue la fiesta?",
+  "Comment s’est passée la fête ?",
+  "Wie war die Feier?"
+ ],
+ "Grazie per averci scelto! ": [
+  "Thank you for choosing us! ",
+  "¡Gracias por elegirnos! ",
+  "Merci de nous avoir choisis ! ",
+  "Danke, dass du dich für uns entschieden hast! "
+ ],
+ "Com'è andata la festa in generale?": [
+  "How did the party go overall?",
+  "¿Qué tal fue la fiesta en general?",
+  "Comment s’est passée la fête dans l’ensemble ?",
+  "Wie war die Feier insgesamt?"
+ ],
+ "Cosa non è andato bene? (puoi sceglierne più di una)": [
+  "What didn’t go well? (you can choose more than one)",
+  "¿Qué no ha ido bien? (puedes elegir más de una opción)",
+  "Qu’est-ce qui ne s’est pas bien passé ? (vous pouvez en choisir plusieurs)",
+  "Was ist nicht gut gelaufen? (du kannst mehrere auswählen)"
+ ],
+ "Spiega cosa non è andato": [
+  "Explain what went wrong",
+  "Explica qué ha ido mal",
+  "Expliquez ce qui n’a pas fonctionné",
+  "Erklär, was nicht gut gelaufen ist"
+ ],
+ "Puntualità o arrivo dell'animatrice": [
+  "Punctuality or arrival of the entertainer",
+  "Puntualidad o llegada de la animadora",
+  "Ponctualité ou arrivée de l’animatrice",
+  "Pünktlichkeit oder Ankunft der Animateurin"
+ ],
+ "Orari non rispettati o durata": [
+  "Times not respected, or duration",
+  "Horarios no respetados o duración",
+  "Horaires non respectés ou durée",
+  "Zeiten nicht eingehalten oder Dauer"
+ ],
+ "Comportamento dell'animatrice": [
+  "Behaviour of the entertainer",
+  "Comportamiento de la animadora",
+  "Comportement de l’animatrice",
+  "Verhalten der Animateurin"
+ ],
+ "L'animatrice non è stata in grado di intrattenere i bambini": [
+  "The entertainer was not able to keep the children entertained",
+  "La animadora no fue capaz de entretener a los niños",
+  "L’animatrice n’a pas su divertir les enfants",
+  "Die Animateurin konnte die Kinder nicht unterhalten"
+ ],
+ "Giochi e attività poco adatti o troppo pochi": [
+  "Games and activities that were unsuitable or too few",
+  "Juegos y actividades poco adecuados o demasiado escasos",
+  "Jeux et activités peu adaptés ou trop peu nombreux",
+  "Spiele und Aktivitäten, die nicht passend oder zu wenige waren"
+ ],
+ "Costume, aspetto o cura dell'animatrice": [
+  "Costume, appearance or grooming of the entertainer",
+  "Disfraz, aspecto o cuidado personal de la animadora",
+  "Costume, apparence ou tenue de l’animatrice",
+  "Kostüm, Aussehen oder Gepflegtheit der Animateurin"
+ ],
+ "Materiali e allestimento (mancanti o rovinati)": [
+  "Materials and decorations (missing or damaged)",
+  "Materiales y decoración (que faltaban o estaban dañados)",
+  "Matériel et décoration (manquants ou abîmés)",
+  "Material und Dekoration (fehlend oder beschädigt)"
+ ],
+ "Organizzazione e comunicazione prima della festa": [
+  "Organisation and communication before the party",
+  "Organización y comunicación antes de la fiesta",
+  "Organisation et communication avant la fête",
+  "Organisation und Kommunikation vor der Feier"
+ ],
+ "Altro": [
+  "Other",
+  "Otro",
+  "Autre",
+  "Sonstiges"
+ ],
+ "Scrivi qui (facoltativo)": [
+  "Write here (optional)",
+  "Escribe aquí (opcional)",
+  "Écrivez ici (facultatif)",
+  "Schreib hier (freiwillig)"
+ ],
+ "Raccontaci cosa è successo e come possiamo migliorare": [
+  "Tell us what happened and how we can improve",
+  "Cuéntanos qué pasó y cómo podemos mejorar",
+  "Racontez-nous ce qui s’est passé et comment nous pouvons nous améliorer",
+  "Erzähl uns, was passiert ist und wie wir uns verbessern können"
+ ],
+ "Sì": [
+  "Yes",
+  "Sí",
+  "Oui",
+  "Ja"
+ ],
+ "No": [
+  "No",
+  "No",
+  "Non",
+  "Nein"
+ ],
+ "Vuoi che Greta ti ricontatti?": [
+  "Would you like Greta to contact you?",
+  "¿Quieres que Greta te contacte?",
+  "Souhaitez-vous que Greta vous recontacte ?",
+  "Möchtest du, dass Greta sich bei dir meldet?"
+ ],
+ "Invia": [
+  "Send",
+  "Enviar",
+  "Envoyer",
+  "Senden"
+ ],
+ "Scegli un voto da 1 a 5 stelle.": [
+  "Choose a rating from 1 to 5 stars.",
+  "Elige una puntuación de 1 a 5 estrellas.",
+  "Choisissez une note de 1 à 5 étoiles.",
+  "Wähl eine Bewertung von 1 bis 5 Sternen."
+ ],
+ "Spiega cosa non è andato nel campo \"Altro\".": [
+  "Explain what went wrong in the “Other” field.",
+  "Explica qué ha ido mal en el campo “Otro”.",
+  "Expliquez ce qui n’a pas fonctionné dans le champ « Autre ».",
+  "Erklär im Feld „Sonstiges“, was nicht gut gelaufen ist."
+ ],
+ "Grazie mille della tua pazienza per aver completato il questionario: per noi è molto importante.": [
+  "Thank you so much for your patience in completing the questionnaire: it is very important to us.",
+  "Muchas gracias por tu paciencia al completar el cuestionario: para nosotros es muy importante.",
+  "Merci beaucoup de votre patience pour avoir rempli le questionnaire : c’est très important pour nous.",
+  "Vielen Dank für deine Geduld beim Ausfüllen des Fragebogens: Das ist uns sehr wichtig."
+ ],
+ "Hai già inviato il questionario: grazie mille, per noi è molto importante!": [
+  "You have already sent the questionnaire: thank you so much, it is very important to us!",
+  "Ya has enviado el cuestionario: muchas gracias, ¡para nosotros es muy importante!",
+  "Vous avez déjà envoyé le questionnaire : merci beaucoup, c’est très important pour nous !",
+  "Du hast den Fragebogen schon abgeschickt: Vielen Dank, das ist uns sehr wichtig!"
+ ],
+ "Hai già inviato il questionario, grazie!": [
+  "You have already sent the questionnaire, thank you!",
+  "Ya has enviado el cuestionario, ¡gracias!",
+  "Vous avez déjà envoyé le questionnaire, merci !",
+  "Du hast den Fragebogen schon abgeschickt, danke!"
+ ],
+ "Risposta non valida.": [
+  "Invalid answer.",
+  "Respuesta no válida.",
+  "Réponse non valide.",
+  "Ungültige Antwort."
+ ],
+ "Testo troppo lungo.": [
+  "Text too long.",
+  "Texto demasiado largo.",
+  "Texte trop long.",
+  "Text zu lang."
+ ],
+ "Troppe richieste, riprova tra qualche minuto.": [
+  "Too many requests, please try again in a few minutes.",
+  "Demasiadas solicitudes, inténtalo de nuevo en unos minutos.",
+  "Trop de demandes, réessayez dans quelques minutes.",
+  "Zu viele Anfragen, versuch es in ein paar Minuten noch einmal."
+ ],
+ "Errore imprevisto.": [
+  "Unexpected error.",
+  "Error inesperado.",
+  "Erreur inattendue.",
+  "Unerwarteter Fehler."
+ ],
+ "Si è verificato un problema, riprova.": [
+  "Something went wrong, please try again.",
+  "Se ha producido un problema, inténtalo de nuevo.",
+  "Un problème est survenu, réessayez.",
+  "Es ist ein Problem aufgetreten, versuch es noch einmal."
+ ]
+};
+window.MESI_FEEDBACK = {"it": ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"], "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"], "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"], "de": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]};
+</script>
+<script src="/lingua-pagine-clienti.js"></script>
 <script>
 (function () {
   var API_URL = 'https://mvzxzynapaegqmhkfpqa.supabase.co/functions/v1/prenota';
@@ -64,6 +275,8 @@
   var token = segmenti.length > 1 ? decodeURIComponent(segmenti.slice(1).join('/')) : '';
   var app = document.getElementById('app');
 
+  // Le risposte salvate restano in italiano: PROBLEMI e' il testo che parte verso il server,
+  // a video si traduce soltanto l'etichetta (t).
   var PROBLEMI = [
     "Puntualità o arrivo dell'animatrice",
     'Orari non rispettati o durata',
@@ -76,9 +289,20 @@
     'Altro'
   ];
 
-  var MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+  var MESI = window.MESI_FEEDBACK.it;
   var PALLONCINO = '<svg viewBox="0 0 20 28" fill="none"><ellipse cx="10" cy="10" rx="9" ry="10" fill="#7CB342"/><path d="M10 20v6" stroke="#5C2E1F" stroke-width="1.4"/><path d="M8.5 20.5c1 .6 2 .6 3 0" stroke="#5C2E1F" stroke-width="1.2" fill="none"/></svg>';
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg>';
+
+  // Testo italiano -> testo nella lingua scelta (se manca la traduzione resta l'italiano).
+  function t(it) { return GretaLingua.t(it, window.TRADUZIONI_FEEDBACK); }
+
+  // Cio' che e' sullo schermo, per poterlo ridisegnare quando cambia la lingua.
+  var ridisegna = null;
+  // Cio' che la persona ha gia' compilato: non si perde cambiando lingua.
+  var stato = { voto: 0, scelti: {}, altro: '', racconto: '', ricontatto: null, errore: '', inviando: false };
+  // Gli elementi attualmente sullo schermo (cambiano quando si ridisegna).
+  var vistaErrore = null;
+  var vistaInvia = null;
 
   function el(tag, attrs, figli) {
     var n = document.createElement(tag);
@@ -111,46 +335,69 @@
       el('span', { class: 'logo-sottotitolo', testo: 'ANIMAZIONI & ALLESTIMENTI' })
     ]);
   }
+  function aggiornaTitolo() {
+    document.title = t("Com'è andata la festa?") + ' — Greta Animazione e Allestimenti';
+  }
   function schermataConferma(messaggio) {
+    ridisegna = function () { schermataConferma(messaggio); };
     app.innerHTML = '';
     app.appendChild(intestazione());
     app.appendChild(el('div', { class: 'conferma' }, [
       el('div', { class: 'conferma-icona', html: CHECK }),
-      el('p', { testo: messaggio })
+      el('p', { testo: t(messaggio) })
     ]));
   }
   function schermataErrore(messaggio) {
+    ridisegna = function () { schermataErrore(messaggio); };
     app.innerHTML = '';
     app.appendChild(intestazione());
-    app.appendChild(el('p', { class: 'errore', testo: messaggio }));
+    app.appendChild(el('p', { class: 'errore', testo: t(messaggio) }));
+  }
+
+  // "la festa del 14 giugno con Maria": ogni lingua ha la sua frase e il suo modo di scrivere la data.
+  function frasePartecipazione(info) {
+    var lingua = GretaLingua.lingua();
+    var d = new Date(info.data_evento);
+    var mese = window.MESI_FEEDBACK[lingua][d.getMonth()];
+    var nome = info.nome_animatrice;
+    var giorno = d.getDate();
+    if (lingua === 'en') return 'Tell us how the party on ' + giorno + ' ' + mese + (nome ? ' with ' + nome : '') + ' went.';
+    if (lingua === 'es') return 'Cuéntanos cómo fue la fiesta del ' + giorno + ' de ' + mese + (nome ? ' con ' + nome : '') + '.';
+    if (lingua === 'fr') return 'Racontez-nous comment s’est passée la fête du ' + giorno + ' ' + mese + (nome ? ' avec ' + nome : '') + '.';
+    if (lingua === 'de') return 'Erzähl uns, wie die Feier am ' + giorno + '. ' + mese + (nome ? ' mit ' + nome : '') + ' war.';
+    return 'Raccontaci com’è andata la festa del ' + giorno + ' ' + MESI[d.getMonth()] + (nome ? ' con ' + nome + '.' : '.');
+  }
+  function etichettaStelle(n) {
+    var lingua = GretaLingua.lingua();
+    if (lingua === 'en') return n + (n === 1 ? ' star' : ' stars');
+    if (lingua === 'es') return n + (n === 1 ? ' estrella' : ' estrellas');
+    if (lingua === 'fr') return n + (n === 1 ? ' étoile' : ' étoiles');
+    if (lingua === 'de') return n + (n === 1 ? ' Stern' : ' Sterne');
+    return n + ' stelle';
   }
 
   function renderModulo(info) {
+    ridisegna = function () { renderModulo(info); };
     app.innerHTML = '';
     app.appendChild(intestazione());
     // In cima: questo e' il questionario per chi vuole segnalare un problema, non per la recensione positiva.
     app.appendChild(el('div', { class: 'avviso-negativo' }, [
-      el('strong', { testo: 'Questionario negativo' }),
-      el('span', { testo: "Se vuoi fare una recensione positiva, chiudi questo questionario e clicca l'altro link nel messaggio di Greta." })
+      el('strong', { testo: t('Questionario negativo') }),
+      el('span', { testo: t("Se vuoi fare una recensione positiva, chiudi questo questionario e clicca l'altro link nel messaggio di Greta.") })
     ]));
-    app.appendChild(el('h1', { testo: "Com'è andata la festa?" }));
+    app.appendChild(el('h1', { testo: t("Com'è andata la festa?") }));
 
-    var intro = 'Grazie per averci scelto! ';
-    if (info.data_evento) {
-      var d = new Date(info.data_evento);
-      intro += 'Raccontaci com’è andata la festa del ' + d.getDate() + ' ' + MESI[d.getMonth()];
-      intro += info.nome_animatrice ? ' con ' + info.nome_animatrice + '.' : '.';
-    }
+    var intro = t('Grazie per averci scelto! ');
+    if (info.data_evento) intro += frasePartecipazione(info);
     app.appendChild(el('p', { class: 'intro', testo: intro }));
 
-    var voto = 0;
     var stelleEl = [];
     var boxStelle = el('div', { class: 'stelle' });
     for (var i = 1; i <= 5; i++) {
       (function (n) {
-        var b = el('button', { type: 'button', class: 'stella', 'aria-label': n + ' stelle', testo: '★' });
+        var b = el('button', { type: 'button', class: 'stella' + (n <= stato.voto ? ' piena' : ''), 'aria-label': etichettaStelle(n), testo: '★' });
         b.addEventListener('click', function () {
-          voto = n;
+          stato.voto = n;
           stelleEl.forEach(function (s, idx) { s.classList.toggle('piena', idx < n); });
         });
         stelleEl.push(b);
@@ -158,72 +405,100 @@
       })(i);
     }
     app.appendChild(el('div', { class: 'blocco' }, [
-      el('h2', { testo: "Com'è andata la festa in generale?" }),
+      el('h2', { testo: t("Com'è andata la festa in generale?") }),
       boxStelle
     ]));
 
     var caselle = [];
-    var boxProblemi = el('div', { class: 'blocco' }, [el('h2', { testo: 'Cosa non è andato bene? (puoi sceglierne più di una)' })]);
-    var areaAltro = el('textarea', { placeholder: 'Spiega cosa non è andato' });
-    var boxAltro = el('div', { class: 'nascosto' }, [areaAltro]);
+    var boxProblemi = el('div', { class: 'blocco' }, [el('h2', { testo: t('Cosa non è andato bene? (puoi sceglierne più di una)') })]);
+    var areaAltro = el('textarea', { placeholder: t('Spiega cosa non è andato') });
+    areaAltro.value = stato.altro;
+    areaAltro.addEventListener('input', function () { stato.altro = areaAltro.value; });
+    var boxAltro = el('div', { class: stato.scelti['Altro'] ? '' : 'nascosto' }, [areaAltro]);
     PROBLEMI.forEach(function (voce) {
       var cb = el('input', { type: 'checkbox', value: voce });
+      cb.checked = !!stato.scelti[voce];
       cb.addEventListener('change', function () {
+        stato.scelti[voce] = cb.checked;
         if (voce === 'Altro') boxAltro.classList.toggle('nascosto', !cb.checked);
       });
       caselle.push(cb);
-      boxProblemi.appendChild(el('label', { class: 'opzione' }, [cb, el('span', { testo: voce })]));
+      boxProblemi.appendChild(el('label', { class: 'opzione' }, [cb, el('span', { testo: t(voce) })]));
     });
     boxProblemi.appendChild(boxAltro);
     app.appendChild(boxProblemi);
 
-    var racconto = el('textarea', { placeholder: 'Scrivi qui (facoltativo)' });
+    var racconto = el('textarea', { placeholder: t('Scrivi qui (facoltativo)') });
+    racconto.value = stato.racconto;
+    racconto.addEventListener('input', function () { stato.racconto = racconto.value; });
     app.appendChild(el('div', { class: 'blocco' }, [
-      el('h2', { testo: 'Raccontaci cosa è successo e come possiamo migliorare' }),
+      el('h2', { testo: t('Raccontaci cosa è successo e come possiamo migliorare') }),
       racconto
     ]));
 
-    var ricontatto = null;
-    var pSi = el('button', { type: 'button', class: 'pillola', testo: 'Sì' });
-    var pNo = el('button', { type: 'button', class: 'pillola', testo: 'No' });
+    var pSi = el('button', { type: 'button', class: 'pillola', testo: t('Sì') });
+    var pNo = el('button', { type: 'button', class: 'pillola', testo: t('No') });
     function scegli(val) {
-      ricontatto = val;
+      stato.ricontatto = val;
       pSi.classList.toggle('selezionata', val === true);
       pNo.classList.toggle('selezionata', val === false);
     }
     pSi.addEventListener('click', function () { scegli(true); });
     pNo.addEventListener('click', function () { scegli(false); });
+    pSi.classList.toggle('selezionata', stato.ricontatto === true);
+    pNo.classList.toggle('selezionata', stato.ricontatto === false);
     app.appendChild(el('div', { class: 'blocco' }, [
-      el('h2', { testo: 'Vuoi che Greta ti ricontatti?' }),
+      el('h2', { testo: t('Vuoi che Greta ti ricontatti?') }),
       el('div', { class: 'pillole' }, [pSi, pNo])
     ]));
 
-    var errore = el('p', { class: 'errore' });
-    var invia = el('button', { type: 'button', class: 'pulsante', testo: 'Invia' });
+    var errore = el('p', { class: 'errore', testo: stato.errore ? t(stato.errore) : '' });
+    var invia = el('button', { type: 'button', class: 'pulsante', testo: t('Invia') });
+    invia.disabled = stato.inviando;
+    vistaErrore = errore;
+    vistaInvia = invia;
+    function mostraErrore(messaggio) { stato.errore = messaggio; vistaErrore.textContent = t(messaggio); }
     invia.addEventListener('click', function () {
-      errore.textContent = '';
-      if (!voto) { errore.textContent = 'Scegli un voto da 1 a 5 stelle.'; return; }
+      if (stato.inviando) return;
+      mostraErrore('');
+      if (!stato.voto) { mostraErrore('Scegli un voto da 1 a 5 stelle.'); return; }
       var scelti = caselle.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
       var testoAltro = areaAltro.value.trim();
-      if (scelti.indexOf('Altro') !== -1 && !testoAltro) { errore.textContent = 'Spiega cosa non è andato nel campo "Altro".'; return; }
-      invia.disabled = true;
+      if (scelti.indexOf('Altro') !== -1 && !testoAltro) { mostraErrore('Spiega cosa non è andato nel campo "Altro".'); return; }
+      stato.inviando = true;
+      vistaInvia.disabled = true;
       chiama('invia_feedback', {
-        token: token, voto: voto, problemi: scelti,
+        token: token, voto: stato.voto, problemi: scelti,
         altro: scelti.indexOf('Altro') !== -1 ? testoAltro : null,
         racconto: racconto.value.trim() || null,
-        ricontatto: ricontatto === true
+        ricontatto: stato.ricontatto === true
       }).then(function () {
         schermataConferma('Grazie mille della tua pazienza per aver completato il questionario: per noi è molto importante.');
       }).catch(function (err) {
-        errore.textContent = err.message;
-        invia.disabled = false;
+        stato.inviando = false;
+        vistaInvia.disabled = false;
+        mostraErrore(err.message);
       });
     });
     app.appendChild(invia);
     app.appendChild(errore);
   }
 
+  GretaLingua.inizia({
+    statico: false,
+    dopo: function () {
+      aggiornaTitolo();
+      if (ridisegna) ridisegna();
+    }
+  });
+
   if (!token) { schermataErrore('Link non valido.'); return; }
+  schermataCaricamento();
+  function schermataCaricamento() {
+    ridisegna = schermataCaricamento;
+    app.innerHTML = '<p style="text-align:center;"></p>';
+    app.firstChild.textContent = t('Caricamento…');
+  }
   chiama('carica_feedback', { token: token }).then(function (info) {
     if (info.gia_compilato) schermataConferma('Hai già inviato il questionario: grazie mille, per noi è molto importante!');
     else renderModulo(info);
