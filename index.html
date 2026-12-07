@@ -415,6 +415,43 @@
   .riquadro-meoni p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.6; }
   body.tema-meoni .riquadro-meoni .pulsante { font-size: 14.5px; padding: 15px 10px; }
 
+  /* Istanti, wedding planner Federica Zamagni (collaborazione): verde acqua e crema del suo sito */
+  body.tema-istanti {
+    --rosa-chiara: #eaf5f3;
+    --rosa: #007e7f;
+    --rosa-scura: #05636a;
+    --oro: #007e7f;
+    --menta: #2a4e53;
+    --crema: #fff8f0;
+    --superficie: #ffffff;
+    --testo: #2a4e53;
+    --testo-muto: #66807f;
+    --bordo: #eee2d4;
+    --bordo-tratteggiato: #a9d3cf;
+    --danger: #9c2f36;
+    --bagliore-1: rgba(0, 126, 127, 0.06);
+    --bagliore-2: rgba(134, 202, 197, 0.14);
+    font-family: "Lato", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  body.tema-istanti .decorazione-palloncini, body.tema-istanti .logo-riquadro { display: none; }
+  body.tema-istanti .intestazione { padding: 0 0 6px; overflow: visible; }
+  body.tema-istanti .decorazione-istanti { display: block; }
+  body.tema-istanti .titolo-form { font-family: "Marcellus", serif; font-weight: 400; font-size: 24px; line-height: 1.4; color: #2a4e53; }
+  body.tema-istanti .titolo-form.intestazione-scelta { display: none; }
+  body.tema-istanti .pulsante, body.tema-istanti .pulsante-titolo { border-radius: 999px; box-shadow: none; font-family: "Lato", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 15.5px; }
+  body.tema-istanti .pulsante { background: #007e7f; }
+  body.tema-istanti .pulsante.secondario { background: transparent; border: 2px solid #007e7f; color: #2a4e53; }
+  body.tema-istanti .pulsante-titolo { background: #007e7f; padding: 21px 14px; font-size: 17px; line-height: 1.35; }
+  body.tema-istanti .pulsante-titolo.secondario-tema { margin-top: 12px; background: #2a4e53; }
+  .decorazione-istanti { display: none; background: #ffffff; padding: 28px 20px 28px; border-radius: 0 0 32px 32px; border-bottom: 1px solid #a9d3cf; text-align: center; }
+  .decorazione-istanti .greta { color: #2a4e53; font-family: "Marcellus", serif; font-size: 27px; letter-spacing: .5px; }
+  .decorazione-istanti .con { color: #007e7f; font-family: "Marcellus", serif; font-size: 14px; margin: 8px 0 18px; }
+  .decorazione-istanti img { display: block; width: 250px; max-width: 76%; height: auto; margin: 0 auto; }
+  .riquadro-istanti { background: #eaf5f3; border-radius: 20px; padding: 20px 18px; margin-top: 28px; text-align: center; color: #2a4e53; }
+  .riquadro-istanti h2 { margin: 0 0 8px; font-family: "Marcellus", serif; font-weight: 400; font-size: 23px; }
+  .riquadro-istanti p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.6; }
+  body.tema-istanti .riquadro-istanti .pulsante { font-size: 14.5px; padding: 15px 10px; }
+
   .torna-indietro { align-self: flex-start; margin: 12px 20px 0; padding: 8px 14px; border: 1px solid var(--bordo); border-radius: 999px; background: var(--superficie); color: var(--testo); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .torna-indietro[hidden] { display: none; }
 
@@ -838,6 +875,8 @@
       'prenotazione-giada-fontana': 'matrimonio_bimbi',
       'prenotazione-giada-fontana-adulti': 'intrattenimento_adulti',
       'prenotazione-halloween': 'halloween',
+      'prenotazione-istanti': 'istanti',
+      'prenotazione-istanti-adulti': 'istanti',
       'prenotazione-jiyu-wedding': 'matrimonio_bimbi',
       'prenotazione-jiyu-wedding-adulti': 'intrattenimento_adulti',
       'prenotazione-maria-meoni': 'meoni',
@@ -1279,6 +1318,12 @@
         <div class="greta">Greta Events</div>
         <div class="con">in collaborazione con</div>
         <img src="/icons/logo-meoni.png" alt="Maria Meoni - MM Wedding &amp; Event Planner" width="712" height="712" />
+      </div>
+
+      <div class="decorazione-istanti">
+        <div class="greta">Greta Events</div>
+        <div class="con">in collaborazione con</div>
+        <img src="/icons/logo-istanti.svg" alt="Istanti - Wedding &amp; Events" width="160" height="61" />
       </div>
 
       <div class="logo-riquadro">
@@ -4076,7 +4121,7 @@
       aggiungiPdfAdulti();
     }
 
-    if (link && (link.tema === 'savina' || link.tema === 'maurizio' || link.tema === 'meoni')) {
+    if (link && (link.tema === 'savina' || link.tema === 'maurizio' || link.tema === 'meoni' || link.tema === 'istanti')) {
       var riquadro = el('div', { class: 'riquadro-' + link.tema });
       riquadro.appendChild(testo('h2', null, 'Hai già prenotato?'));
       riquadro.appendChild(testo('p', null, 'Da qui puoi controllare e modificare i dati della tua festa in qualsiasi momento.'));
