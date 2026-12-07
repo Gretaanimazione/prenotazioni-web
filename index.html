@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700&family=Cinzel+Decorative:wght@700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:wght@400;700&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700&family=Cinzel+Decorative:wght@700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:wght@400;700&family=Marcellus&display=swap"
   rel="stylesheet"
 />
 <style>
@@ -338,6 +338,45 @@
   .riquadro-savina h2 { margin: 0 0 8px; font-family: "Libre Baskerville", serif; font-size: 21px; }
   .riquadro-savina p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.6; }
   body.tema-savina .riquadro-savina .pulsante { font-size: 14.5px; padding: 15px 10px; }
+
+  /* Maurizio Lo Greco, wedding planner (collaborazione): bianco, oro oliva e grigio del suo sito */
+  body.tema-maurizio {
+    --rosa-chiara: #f5f3e9;
+    --rosa: #8d8450;
+    --rosa-scura: #6f683e;
+    --oro: #a39a67;
+    --menta: #54595f;
+    --crema: #fdfcf8;
+    --superficie: #ffffff;
+    --testo: #54595f;
+    --testo-muto: #7b8085;
+    --bordo: #e9e6d5;
+    --bordo-tratteggiato: #cdc7a3;
+    --danger: #9c2f36;
+    --bagliore-1: rgba(163, 154, 103, 0.06);
+    --bagliore-2: rgba(233, 230, 213, 0.30);
+    font-family: "Lato", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  body.tema-maurizio .decorazione-palloncini, body.tema-maurizio .logo-riquadro { display: none; }
+  body.tema-maurizio .intestazione { padding: 0 0 6px; overflow: visible; }
+  body.tema-maurizio .decorazione-maurizio { display: block; }
+  body.tema-maurizio .titolo-form { font-family: "Marcellus", serif; font-weight: 400; font-size: 24px; line-height: 1.4; color: #3f444a; }
+  body.tema-maurizio .titolo-form.intestazione-scelta { display: none; }
+  body.tema-maurizio .pulsante, body.tema-maurizio .pulsante-titolo { border-radius: 6px; box-shadow: none; font-family: "Lato", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 15.5px; }
+  body.tema-maurizio .pulsante { background: #8d8450; }
+  body.tema-maurizio .pulsante.secondario { background: transparent; border: 2px solid #a39a67; color: #54595f; }
+  body.tema-maurizio .pulsante-titolo { background: #8d8450; padding: 21px 14px; font-size: 17px; line-height: 1.35; }
+  body.tema-maurizio .pulsante-titolo.secondario-tema { margin-top: 12px; background: #54595f; }
+  .decorazione-maurizio { display: none; background: #ffffff; padding: 28px 20px 22px; border-bottom: 1px solid #a39a67; border-radius: 0 0 28px 28px; text-align: center; }
+  .decorazione-maurizio .greta { color: #54595f; font-family: "Marcellus", serif; font-size: 27px; letter-spacing: .5px; }
+  .decorazione-maurizio .con { color: #8d8450; font-family: "Marcellus", serif; font-size: 14px; margin: 8px 0 12px; }
+  .decorazione-maurizio img { display: block; width: 132px; height: 132px; margin: 0 auto 10px; }
+  .decorazione-maurizio .nome { color: #8d8450; font-family: "Marcellus", serif; font-size: 24px; letter-spacing: 2px; text-transform: uppercase; }
+  .decorazione-maurizio .ruolo { color: #8d8450; font-size: 10.5px; letter-spacing: 3px; margin-top: 4px; }
+  .riquadro-maurizio { background: #f5f3e9; border-radius: 14px; padding: 20px 18px; margin-top: 28px; text-align: center; color: #54595f; }
+  .riquadro-maurizio h2 { margin: 0 0 8px; font-family: "Marcellus", serif; font-weight: 400; font-size: 23px; }
+  .riquadro-maurizio p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.6; }
+  body.tema-maurizio .riquadro-maurizio .pulsante { font-size: 14.5px; padding: 15px 10px; }
 
   .torna-indietro { align-self: flex-start; margin: 12px 20px 0; padding: 8px 14px; border: 1px solid var(--bordo); border-radius: 999px; background: var(--superficie); color: var(--testo); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .torna-indietro[hidden] { display: none; }
@@ -765,6 +804,8 @@
       'prenotazione-jiyu-wedding': 'matrimonio_bimbi',
       'prenotazione-jiyu-wedding-adulti': 'intrattenimento_adulti',
       'prenotazione-matrimonio': 'matrimonio_bimbi',
+      'prenotazione-maurizio-lo-greco': 'maurizio',
+      'prenotazione-maurizio-lo-greco-adulti': 'maurizio',
       'prenotazione-natale': 'natale',
       'prenotazione-natale-enti': 'natale',
       'prenotazione-ristoro-il-fauno': 'fauno',
@@ -1185,6 +1226,14 @@
         <div class="con">in collaborazione con</div>
         <img src="/icons/logo-savina.png" alt="Savina Morandotti" width="1536" height="675" />
         <div class="ruolo">WEDDING AND EVENTS PLANNER</div>
+      </div>
+
+      <div class="decorazione-maurizio">
+        <div class="greta">Greta Events</div>
+        <div class="con">in collaborazione con</div>
+        <img src="/icons/logo-maurizio.svg" alt="" width="132" height="132" />
+        <div class="nome">Maurizio Lo Greco</div>
+        <div class="ruolo">WEDDING &amp; EVENT PLANNER</div>
       </div>
 
       <div class="logo-riquadro">
@@ -3982,8 +4031,8 @@
       aggiungiPdfAdulti();
     }
 
-    if (link && link.tema === 'savina') {
-      var riquadro = el('div', { class: 'riquadro-savina' });
+    if (link && (link.tema === 'savina' || link.tema === 'maurizio')) {
+      var riquadro = el('div', { class: 'riquadro-' + link.tema });
       riquadro.appendChild(testo('h2', null, 'Hai già prenotato?'));
       riquadro.appendChild(testo('p', null, 'Da qui puoi controllare e modificare i dati della tua festa in qualsiasi momento.'));
       var bottoneControlla = el('button', { class: 'pulsante secondario' });
