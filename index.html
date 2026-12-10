@@ -1033,6 +1033,8 @@
       'prenotazione-greta-betton-piemonte-lombardia-adulti': 'betton',
       'prenotazione-greta-betton-altre-regioni': 'betton',
       'prenotazione-greta-betton-altre-regioni-adulti': 'betton',
+      'booking-weddingitaly': 'weddingitaly',
+      'booking-weddingitaly-adults': 'weddingitaly',
       'prenotazione-weddingitaly': 'weddingitaly',
       'prenotazione-weddingitaly-adulti': 'weddingitaly',
       'prenotazione-laura-pavanati': 'pavanati',
@@ -1605,6 +1607,8 @@
     'Apri PDF adulti': "Open adults' PDF",
     'Apri PDF bimbi': "Open children's PDF",
     'Hai già prenotato?': 'Have you already booked?',
+    'Da qui puoi controllare e modificare i dati della tua festa in qualsiasi momento.': 'From here you can check and change the details of your event at any time.',
+    'Controlla la mia prenotazione': 'Check my booking',
     'Se hai già fatto una prenotazione con questo link ma non la trovi più, inserisci qui sotto i dati che hai usato per ritrovarla.': 'If you have already made a booking with this link but cannot find it any more, enter below the details you used to find it again.',
     'Numero di telefono': 'Phone number',
     'Es. 333 1234567': 'e.g. 333 1234567',
@@ -1838,6 +1842,8 @@
     (link.domande || []).forEach(function (d) { if (TRAD[d.id]) TRAD[d.id].it = d.testo; });
     document.documentElement.lang = 'en';
     document.title = 'Book with Greta Events';
+    // la testata con il logo della collaborazione sta fuori da "app": l'osservatore non la vede
+    Array.prototype.forEach.call(document.querySelectorAll('[class^="decorazione-"] .con'), function (n) { n.textContent = 'in collaboration with'; });
     if (!osservatoreLingua) {
       osservatoreLingua = new MutationObserver(function (mutazioni) {
         mutazioni.forEach(function (mu) {
