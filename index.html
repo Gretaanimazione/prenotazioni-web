@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700&family=Cinzel+Decorative:wght@700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:wght@400;700&family=Marcellus&family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Raleway:wght@400;600;700&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700&family=Cinzel+Decorative:wght@700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:wght@400;700&family=Marcellus&family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Raleway:wght@400;600;700&family=Great+Vibes&display=swap"
   rel="stylesheet"
 />
 <style>
@@ -563,6 +563,43 @@
   .riquadro-weddingitaly p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.6; }
   body.tema-weddingitaly .riquadro-weddingitaly .pulsante { font-size: 14px; padding: 15px 10px; }
 
+  /* Laura Pavanati Wedding & Event Planner (collaborazione): magenta, rosa petalo e corsivo del suo logo */
+  body.tema-pavanati {
+    --rosa-chiara: #f6eef2;
+    --rosa: #c90566;
+    --rosa-scura: #a10452;
+    --oro: #e40674;
+    --menta: #333333;
+    --crema: #fcf9fb;
+    --superficie: #ffffff;
+    --testo: #333333;
+    --testo-muto: #777074;
+    --bordo: #eee7ee;
+    --bordo-tratteggiato: #f0b7d1;
+    --danger: #9c2f36;
+    --bagliore-1: rgba(228, 6, 116, 0.05);
+    --bagliore-2: rgba(246, 238, 242, 0.60);
+    font-family: "Lato", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  body.tema-pavanati .decorazione-palloncini, body.tema-pavanati .logo-riquadro { display: none; }
+  body.tema-pavanati .intestazione { padding: 0 0 6px; overflow: visible; }
+  body.tema-pavanati .decorazione-pavanati { display: block; }
+  body.tema-pavanati .titolo-form { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 28px; line-height: 1.3; color: #333333; }
+  body.tema-pavanati .titolo-form.intestazione-scelta { display: none; }
+  body.tema-pavanati .pulsante, body.tema-pavanati .pulsante-titolo { border-radius: 30px; box-shadow: none; font-family: "Lato", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 15.5px; }
+  body.tema-pavanati .pulsante { background: #c90566; }
+  body.tema-pavanati .pulsante.secondario { background: transparent; border: 1.5px solid #e40674; color: #333333; }
+  body.tema-pavanati .pulsante-titolo { background: #c90566; padding: 21px 14px; font-size: 17px; line-height: 1.35; }
+  body.tema-pavanati .pulsante-titolo.secondario-tema { margin-top: 12px; background: #333333; }
+  .decorazione-pavanati { display: none; background: #ffffff; padding: 28px 20px 12px; border-bottom: 3px solid #e40674; text-align: center; }
+  .decorazione-pavanati .greta { color: #333333; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 33px; }
+  .decorazione-pavanati .con { color: #c90566; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 19px; margin: 2px 0 4px; }
+  .decorazione-pavanati img { display: block; width: 370px; max-width: 100%; height: auto; margin: 0 auto; }
+  .riquadro-pavanati { background: #f6eef2; border-radius: 18px; padding: 20px 18px; margin-top: 28px; text-align: center; color: #333333; }
+  .riquadro-pavanati h2 { margin: 0 0 8px; font-family: "Great Vibes", cursive; font-weight: 400; font-size: 36px; line-height: 1.2; color: #c90566; }
+  .riquadro-pavanati p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.6; }
+  body.tema-pavanati .riquadro-pavanati .pulsante { font-size: 14.5px; padding: 15px 10px; }
+
   .torna-indietro { align-self: flex-start; margin: 12px 20px 0; padding: 8px 14px; border: 1px solid var(--bordo); border-radius: 999px; background: var(--superficie); color: var(--testo); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .torna-indietro[hidden] { display: none; }
 
@@ -998,6 +1035,8 @@
       'prenotazione-greta-betton-altre-regioni-adulti': 'betton',
       'prenotazione-weddingitaly': 'weddingitaly',
       'prenotazione-weddingitaly-adulti': 'weddingitaly',
+      'prenotazione-laura-pavanati': 'pavanati',
+      'prenotazione-laura-pavanati-adulti': 'pavanati',
       'prenotazione-seven-oclock': 'seven',
       'prenotazione-seven-oclock-adulti': 'seven',
       'prenotazione-matrimonio': 'matrimonio_bimbi',
@@ -1455,6 +1494,12 @@
         <div class="greta">Greta Events</div>
         <div class="con">in collaborazione con</div>
         <img src="/icons/logo-weddingitaly.png" alt="WeddingItaly, your planners since 1999" width="900" height="141" />
+      </div>
+
+      <div class="decorazione-pavanati">
+        <div class="greta">Greta Events</div>
+        <div class="con">in collaborazione con</div>
+        <img src="/icons/logo-laura-pavanati.png" alt="Laura Pavanati, Wedding &amp; Event Planner" width="687" height="500" />
       </div>
 
       <div class="decorazione-seven">
@@ -4258,7 +4303,7 @@
       aggiungiPdfAdulti();
     }
 
-    if (link && (link.tema === 'savina' || link.tema === 'maurizio' || link.tema === 'meoni' || link.tema === 'istanti' || link.tema === 'seven' || link.tema === 'betton' || link.tema === 'weddingitaly')) {
+    if (link && (link.tema === 'savina' || link.tema === 'maurizio' || link.tema === 'meoni' || link.tema === 'istanti' || link.tema === 'seven' || link.tema === 'betton' || link.tema === 'weddingitaly' || link.tema === 'pavanati')) {
       var riquadro = el('div', { class: 'riquadro-' + link.tema });
       riquadro.appendChild(testo('h2', null, 'Hai già prenotato?'));
       riquadro.appendChild(testo('p', null, 'Da qui puoi controllare e modificare i dati della tua festa in qualsiasi momento.'));
