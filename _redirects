@@ -3,4 +3,5 @@
 /regalo/*  /regalo.html  200
 /feedback/*  /feedback.html  200
 /invita/*  /invita.html  200
+/staff/profilo/*  https://greta-animazione.com/staff/profilo/:splat  302
 /*  /index.html  200
