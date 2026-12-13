@@ -45,6 +45,7 @@
   .scelte button.scelto { box-shadow: 0 0 0 3px var(--accento); }
   .quanti-titolo { font-family: var(--titolo); font-size: 19px; font-weight: 700; text-align: center; margin: 18px 0 8px; }
   .quanti { display: flex; gap: 10px; }
+  .eta { font-size: 12px; opacity: 0.75; margin: -2px 0 4px; }
   .conta { flex: 1; border: 1.5px solid var(--bordo); border-radius: 14px; padding: 10px 8px; text-align: center; }
   .conta .chi { font-size: 13px; font-weight: 600; }
   .conta .riga { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
@@ -139,6 +140,8 @@
     'Quanti sarete?': ['How many of you will there be?', '¿Cuántas personas serán?', 'Combien serez-vous ?', 'Wie viele seid ihr?'],
     'Adulti': ['Adults', 'Adultos', 'Adultes', 'Erwachsene'],
     'Bambini': ['Children', 'Niños', 'Enfants', 'Kinder'],
+    '(fino a 12 anni)': ['(up to age 12)', '(hasta 12 años)', '(jusqu’à 12 ans)', '(bis 12 Jahre)'],
+    '(dai 13 anni)': ['(age 13 and over)', '(desde 13 años)', '(à partir de 13 ans)', '(ab 13 Jahren)'],
     'Uno in meno: {chi}': ['One less: {chi}', 'Uno menos: {chi}', 'Un de moins : {chi}', 'Einer weniger: {chi}'],
     'Uno in più: {chi}': ['One more: {chi}', 'Uno más: {chi}', 'Un de plus : {chi}', 'Einer mehr: {chi}'],
     'Nome': ['Name', 'Nombre', 'Nom', 'Name'],
@@ -365,16 +368,16 @@
   }
 
   // Un contatore con - e + (adulti, bambini).
-  function contatore(etichetta, iniziale, alCambio) {
+  function contatore(etichetta, eta, iniziale, alCambio) {
     var valore = iniziale;
     var numero = el('span', { class: 'numero', testo: String(valore), 'aria-live': 'polite' });
     function cambia(di) { valore = Math.max(0, Math.min(20, valore + di)); numero.textContent = String(valore); alCambio(valore); }
-    var meno = el('button', { type: 'button', testo: '−', 'aria-label': t('Uno in meno: {chi}', { chi: etichetta }) });
-    var piu = el('button', { type: 'button', testo: '+', 'aria-label': t('Uno in più: {chi}', { chi: etichetta }) });
+    var meno = el('button', { type: 'button', testo: '−', 'aria-label': t('Uno in meno: {chi}', { chi: etichetta + ' ' + eta }) });
+    var piu = el('button', { type: 'button', testo: '+', 'aria-label': t('Uno in più: {chi}', { chi: etichetta + ' ' + eta }) });
     meno.addEventListener('click', function () { cambia(-1); });
     piu.addEventListener('click', function () { cambia(1); });
     return {
-      nodo: el('div', { class: 'conta' }, [el('div', { class: 'chi', testo: etichetta }), el('div', { class: 'riga' }, [meno, numero, piu])]),
+      nodo: el('div', { class: 'conta' }, [el('div', { class: 'chi', testo: etichetta }), el('div', { class: 'eta', testo: eta }), el('div', { class: 'riga' }, [meno, numero, piu])]),
       valore: function () { return valore; }
     };
   }
@@ -387,8 +390,8 @@
     nome.value = S.nome; tel.value = S.tel;
     nome.addEventListener('input', function () { S.nome = nome.value; });
     tel.addEventListener('input', function () { S.tel = tel.value; });
-    var adulti = contatore(t('Adulti'), S.adulti, function (v) { S.adulti = v; });
-    var bambini = contatore(t('Bambini'), S.bambini, function (v) { S.bambini = v; });
+    var adulti = contatore(t('Adulti'), t('(dai 13 anni)'), S.adulti, function (v) { S.adulti = v; });
+    var bambini = contatore(t('Bambini'), t('(fino a 12 anni)'), S.bambini, function (v) { S.bambini = v; });
     var si = el('button', { type: 'button', class: 'pulsante si', testo: t('Confermo, ci sarò 🎉'), 'aria-pressed': 'false' });
     var no = el('button', { type: 'button', class: 'pulsante no', testo: t('Non potrò esserci'), 'aria-pressed': 'false' });
     var domande = el('div', {});
