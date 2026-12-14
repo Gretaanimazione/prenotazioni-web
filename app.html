@@ -34,7 +34,7 @@
   <img src="/icons/events-600.png" alt="Greta Events" />
   <h1>Greta Events</h1>
   <p>L’app per organizzare la tua festa.<br />Scarica quella per il tuo telefono.</p>
-  <a class="tasto" id="ios" href="https://apps.apple.com/app/id6829495751">Scarica per iPhone</a>
+  <a class="tasto" id="ios" href="https://apps.apple.com/it/app/greta-events/id6829495751">Scarica per iPhone</a>
   <a class="tasto" id="android" href="https://play.google.com/store/apps/details?id=com.gretaanimazione.events">Scarica per Android</a>
 </main>
 <script>
@@ -45,6 +45,8 @@
     var android = /Android/.test(ua);
     if (!ios && !android) return;
     var scelto = document.getElementById(ios ? 'ios' : 'android');
+    // L'app e' solo in Italia e Svizzera: chi ha il telefono svizzero va al negozio svizzero.
+    if (ios && /-CH$/i.test(navigator.language || '')) scelto.href = scelto.href.replace('/it/', '/ch/');
     document.getElementById(ios ? 'android' : 'ios').style.display = 'none';
     window.location.replace(scelto.href);
   })();
