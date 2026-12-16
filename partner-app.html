@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Scarica l’app Greta Staff e Partner</title>
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Scarica l’app Greta Staff e Partner" />
+<meta property="og:description" content="Tocca qui: si apre l’App Store o Google Play, secondo il tuo telefono." />
+<meta property="og:url" content="https://prenota.gretaanimazione.com/app-partner" />
+<meta property="og:image" content="https://prenota.gretaanimazione.com/icons/staff-600.png" />
+<meta name="apple-itunes-app" content="app-id=6795310483" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 24px; font-family: 'Poppins', sans-serif; color: #2b2326; background: #fbf7f0; text-align: center;
+  }
+  main { max-width: 380px; width: 100%; }
+  img { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 10px 28px rgba(110, 31, 59, .28); }
+  h1 { font-family: 'Cinzel', serif; font-size: 27px; color: #6e1f3b; margin: 22px 0 6px; }
+  p { color: #7a6f73; font-size: 15px; line-height: 1.5; margin: 0 0 24px; }
+  a.tasto {
+    display: block; margin: 12px 0; padding: 16px; border-radius: 14px; text-decoration: none;
+    font-weight: 600; font-size: 16px; background: #6e1f3b; color: #fff;
+  }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icons/staff-600.png" alt="Greta Staff e Partner" />
+  <h1>Greta Staff e Partner</h1>
+  <p>L’app della tua area partner.<br />Scarica quella per il tuo telefono.</p>
+  <a class="tasto" id="ios" href="https://apps.apple.com/it/app/greta-staff-e-partner/id6795310483">Scarica per iPhone</a>
+  <a class="tasto" id="android" href="https://play.google.com/store/apps/details?id=com.gretaanimazione.animazioneapp">Scarica per Android</a>
+</main>
+<script>
+  // Sul telefono si va dritti al negozio giusto; dal computer restano i due tasti.
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var android = /Android/.test(ua);
+    if (!ios && !android) return;
+    var scelto = document.getElementById(ios ? 'ios' : 'android');
+    document.getElementById(ios ? 'android' : 'ios').style.display = 'none';
+    window.location.replace(scelto.href);
+  })();
+</script>
+</body>
+</html>

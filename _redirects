@@ -5,5 +5,6 @@ https://downloadapp.gretaanimazione.com/  /app.html  200!
 /feedback/*  /feedback.html  200
 /invita/*  /invita.html  200
 /app  /app.html  200
+/app-partner  /partner-app.html  200
 /staff/profilo/*  https://greta-animazione.com/staff/profilo/:splat  302
 /*  /index.html  200
