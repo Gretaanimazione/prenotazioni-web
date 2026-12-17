@@ -675,6 +675,44 @@
   .riquadro-strategist p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.6; }
   body.tema-strategist .riquadro-strategist .pulsante { font-size: 15px; padding: 15px 10px; }
 
+  /* Angela Böck, Marry me in Italy (collaborazione): rosso dei due cuori e oro, come il suo logo */
+  body.tema-angela {
+    --rosa-chiara: #fbeceb;
+    --rosa: #b3141f;
+    --rosa-scura: #7d0f17;
+    --oro: #b4843a;
+    --menta: #16876b;
+    --crema: #fffaf6;
+    --superficie: #ffffff;
+    --testo: #3a2a22;
+    --testo-muto: #7d6e66;
+    --bordo: #eedfd6;
+    --bordo-tratteggiato: #d9b8a6;
+    --danger: #9c2f36;
+    --bagliore-1: rgba(179, 20, 31, 0.05);
+    --bagliore-2: rgba(251, 236, 235, 0.60);
+    font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  body.tema-angela .decorazione-palloncini, body.tema-angela .logo-riquadro { display: none; }
+  body.tema-angela .intestazione { padding: 0 0 6px; overflow: visible; }
+  body.tema-angela .decorazione-angela { display: block; }
+  body.tema-angela .titolo-form { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 28px; line-height: 1.3; color: #7d0f17; }
+  body.tema-angela .titolo-form.intestazione-scelta { display: none; }
+  body.tema-angela .pulsante, body.tema-angela .pulsante-titolo { border-radius: 4px; box-shadow: none; font-family: "Lato", sans-serif; font-weight: 700; font-size: 16px; }
+  body.tema-angela .pulsante { background: #b3141f; }
+  body.tema-angela .pulsante.secondario { background: transparent; border: 1.5px solid #b4843a; color: #7d0f17; }
+  body.tema-angela .pulsante-titolo { background: #b3141f; padding: 21px 14px; font-size: 18px; line-height: 1.35; }
+  body.tema-angela .pulsante-titolo.secondario-tema { margin-top: 12px; background: #7d0f17; }
+  .decorazione-angela { display: none; background: #ffffff; padding: 28px 20px 24px; border-bottom: 3px solid #b4843a; text-align: center; }
+  .decorazione-angela .greta { color: #3a2a22; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 33px; }
+  .decorazione-angela .con { color: #b4843a; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 19px; margin: 2px 0 14px; }
+  .decorazione-angela .nome-angela { color: #7d0f17; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 28px; margin-top: 6px; letter-spacing: 0.02em; }
+  .decorazione-angela img { display: block; width: 260px; max-width: 76%; height: auto; margin: 0 auto; }
+  .riquadro-angela { background: #fbf4ee; border-radius: 6px; border-top: 3px solid #b4843a; padding: 20px 18px; margin-top: 28px; text-align: center; color: #3a2a22; }
+  .riquadro-angela h2 { margin: 0 0 8px; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 27px; color: #7d0f17; }
+  .riquadro-angela p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.6; }
+  body.tema-angela .riquadro-angela .pulsante { font-size: 15px; padding: 15px 10px; }
+
   .torna-indietro { align-self: flex-start; margin: 12px 20px 0; padding: 8px 14px; border: 1px solid var(--bordo); border-radius: 999px; background: var(--superficie); color: var(--testo); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .torna-indietro[hidden] { display: none; }
 
@@ -1121,6 +1159,12 @@
       'prenotazione-wedding-strategist': 'strategist',
       'prenotazione-wedding-strategist-adulti': 'strategist',
       'prenotazione-wedding-strategist-babysitting': 'strategist',
+      'prenotazione-angela-bock': 'angela',
+      'prenotazione-angela-bock-adulti': 'angela',
+      'prenotazione-angela-bock-babysitting': 'angela',
+      'booking-angela-bock': 'angela',
+      'booking-angela-bock-adults': 'angela',
+      'booking-angela-bock-babysitting': 'angela',
       'prenotazione-ilaria-veggi': 'veggi',
       'prenotazione-ilaria-veggi-adulti': 'veggi',
       'prenotazione-seven-oclock': 'seven',
@@ -1593,6 +1637,13 @@
         <div class="con">in collaborazione con</div>
         <img src="/icons/logo-wedding-strategist.png" alt="The Wedding Strategist" width="800" height="760" />
         <div class="motto">Matrimonio gestito, non improvvisato</div>
+      </div>
+
+      <div class="decorazione-angela">
+        <div class="greta">Greta Events</div>
+        <div class="con">in collaborazione con</div>
+        <img src="/icons/logo-angela-bock.png" alt="Marry me in Italy" width="1000" height="480" />
+        <div class="nome-angela">Angela Böck</div>
       </div>
 
       <div class="decorazione-veggi">
@@ -4406,7 +4457,7 @@
       aggiungiPdfAdulti();
     }
 
-    if (link && (link.tema === 'savina' || link.tema === 'maurizio' || link.tema === 'meoni' || link.tema === 'istanti' || link.tema === 'seven' || link.tema === 'betton' || link.tema === 'weddingitaly' || link.tema === 'pavanati' || link.tema === 'veggi' || link.tema === 'strategist')) {
+    if (link && (link.tema === 'savina' || link.tema === 'maurizio' || link.tema === 'meoni' || link.tema === 'istanti' || link.tema === 'seven' || link.tema === 'betton' || link.tema === 'weddingitaly' || link.tema === 'pavanati' || link.tema === 'veggi' || link.tema === 'strategist' || link.tema === 'angela')) {
       var riquadro = el('div', { class: 'riquadro-' + link.tema });
       riquadro.appendChild(testo('h2', null, 'Hai già prenotato?'));
       riquadro.appendChild(testo('p', null, 'Da qui puoi controllare e modificare i dati della tua festa in qualsiasi momento.'));
