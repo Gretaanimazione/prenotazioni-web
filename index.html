@@ -2690,13 +2690,28 @@
           : selectPacchetto;
         gruppiPacchetto[chiaveGruppo].forEach(function (p) {
           var opt = el('option', { value: p.id });
-          opt.textContent = p.nome;
+          // Etichetta (es. NEW) accanto al nome: pacchetti nuovi o prenotabili in anteprima.
+          opt.textContent = p.nome + (p.etichetta ? ' — ' + p.etichetta : '');
           contenitore.appendChild(opt);
         });
         if (chiaveGruppo) selectPacchetto.appendChild(contenitore);
       });
-      selectPacchetto.onchange = function () { segna(selectPacchetto.value); };
+      var notaAnteprima = el('div', { class: 'nota-anteprima-pacchetto' });
+      notaAnteprima.style.cssText = 'display:none;margin-top:6px;font-size:13px;color:var(--rosa);font-weight:600;';
+      var aggiornaNotaAnteprima = function () {
+        var scelto = pacchetti.filter(function (x) { return x.id === selectPacchetto.value; })[0];
+        if (scelto && scelto.prenotabile_dal) {
+          var parti = String(scelto.prenotabile_dal).split('-');
+          var mesi = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+          notaAnteprima.textContent = 'Novità prenotabile in anteprima: per feste dal ' + parseInt(parti[2], 10) + (parti[2] === '01' ? '°' : '') + ' ' + mesi[parseInt(parti[1], 10) - 1] + ' ' + parti[0] + ' in poi.';
+          notaAnteprima.style.display = 'block';
+        } else {
+          notaAnteprima.style.display = 'none';
+        }
+      };
+      selectPacchetto.onchange = function () { segna(selectPacchetto.value); aggiornaNotaAnteprima(); };
       wrapper.appendChild(selectPacchetto);
+      wrapper.appendChild(notaAnteprima);
     } else if (domanda.tipo_campo === 'pacchetti_multipli') {
       // Come 'pacchetto' ma a scelta multipla (checkbox): niente calcolo prezzo automatico per
       // una combinazione libera di pacchetti, il preventivo lo compone Greta a mano — richiesto
