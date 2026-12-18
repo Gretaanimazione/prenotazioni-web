@@ -2092,7 +2092,7 @@
   // (Mini Party da 1 ora: 2 servizi, da 1 ora e 30: 3). Quando il tetto è raggiunto le altre
   // caselle si bloccano, così la cliente non può sceglierne di più.
   function massimoSelezioni(testoDomanda) {
-    var m = /massimo\s+(\d+)/i.exec(testoDomanda || '');
+    var m = /(?:massimo|esattamente)\s+(\d+)/i.exec(testoDomanda || '');
     return m ? parseInt(m[1], 10) : null;
   }
   function applicaTettoSelezioni(caselle, selezionati, massimo, avviso) {
@@ -2368,6 +2368,21 @@
       return null;
     }
 
+    // Domande con "esattamente N" nel testo (es. i 3 personaggi del pacchetto Supereroi): il tetto lo
+    // applica già massimoSelezioni, qui si impedisce di inviare con meno scelte del dovuto.
+    function trovaSceltaIncompleta() {
+      for (var i = 0; i < domande.length; i++) {
+        var d = domande[i];
+        if (d.tipo_campo !== 'scelta_multipla') continue;
+        var wrapper = wrapperPerId[d.id];
+        if (wrapper && wrapper.style.display === 'none') continue;
+        var m = /esattamente\s+(\d+)/i.exec(d.testo || '');
+        var v = risposte[d.id];
+        if (m && Array.isArray(v) && v.length > 0 && v.length !== parseInt(m[1], 10)) return { domanda: d, numero: m[1] };
+      }
+      return null;
+    }
+
     var bottone = el('button', { class: 'pulsante' });
     bottone.textContent = 'Invia prenotazione';
     bottone.onclick = function () {
@@ -2376,6 +2391,15 @@
         errore.textContent = LINGUA === 'en' ? '"' + trD(mancante, 'testo') + '" is required.' : '"' + mancante.testo + '" è obbligatorio.';
         var wrapperMancante = wrapperPerId[mancante.id];
         if (wrapperMancante) wrapperMancante.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      var incompleta = trovaSceltaIncompleta();
+      if (incompleta) {
+        errore.textContent = LINGUA === 'en'
+          ? 'Please choose exactly ' + incompleta.numero + ' for "' + trD(incompleta.domanda, 'testo') + '".'
+          : 'Per "' + incompleta.domanda.testo + '" devi sceglierne esattamente ' + incompleta.numero + '.';
+        var wrapperIncompleta = wrapperPerId[incompleta.domanda.id];
+        if (wrapperIncompleta) wrapperIncompleta.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
       // Bug reale (prenotazione di Jessica Gargani): "jessica.gargani" senza @ e dominio veniva
