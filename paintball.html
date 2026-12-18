@@ -33,6 +33,7 @@
     display: block; margin: 0 0 12px; padding: 17px; border-radius: 14px; text-decoration: none;
     font-weight: 700; font-size: 17px; background: #d9ff2f; color: #0e2410;
   }
+  a.tasto.apri { background: transparent; color: #d9ff2f; border: 2px solid #d9ff2f; }
   .come { margin: 6px 0 0; font-size: 13.5px; line-height: 1.55; color: #b9c8b3; }
   .scopri { margin: 26px 0 10px; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #b9c8b3; }
   .locandina { display: block; width: 100%; height: auto; }
@@ -48,26 +49,41 @@
     </div>
   </section>
   <section class="azioni">
-    <a class="tasto" id="ios" href="https://apps.apple.com/it/app/greta-events/id6829495751">Scarica Greta Events per iPhone</a>
-    <a class="tasto" id="android" href="https://play.google.com/store/apps/details?id=com.gretaanimazione.events">Scarica Greta Events per Android</a>
-    <p class="come">Apri l’app, scegli «Compleanno bambini» e poi «Paintball Battle Experience».</p>
+    <a class="tasto apri" id="apri" href="gretaevents://paintball">Ho già l’app: aprila</a>
+    <a class="tasto" id="scarica" href="https://downloadapp.gretaanimazione.com">Scarica Greta Events</a>
+    <p class="come">Se scarichi l’app adesso, alla prima apertura ti porta dritto al Paintball.</p>
     <p class="scopri">Scopri il pacchetto</p>
   </section>
   <img class="locandina" src="/icons/paintball.jpg" alt="Paintball Battle Experience, 2 ore di intrattenimento: fino a 16 partecipanti 400 €, da 17 a 32 550 €, da 33 a 48 700 €" width="900" height="1350" />
 </main>
 <script>
-  // Sul telefono resta solo il tasto giusto; dal computer restano tutti e due.
+  var MARCATORE = 'gretaevents://paintball';
+  // Chi scarica l'app: il testo negli appunti dice all'app, alla prima apertura, di andare al Paintball.
+  function copiaMarcatore() {
+    try {
+      var t = document.createElement('textarea');
+      t.value = MARCATORE; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.focus(); t.select();
+      document.execCommand('copy'); document.body.removeChild(t);
+    } catch (e) {}
+    try { navigator.clipboard && navigator.clipboard.writeText(MARCATORE); } catch (e) {}
+  }
+  document.getElementById('scarica').addEventListener('click', copiaMarcatore);
+  // Un solo tasto: porta al negozio giusto per il telefono (iPhone: App Store, Android: Google Play).
+  // Dal computer apre la pagina che mostra tutti e due.
   (function () {
     var ua = navigator.userAgent || '';
     var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var android = /Android/.test(ua);
-    var a = document.getElementById('ios'), g = document.getElementById('android');
+    var scarica = document.getElementById('scarica');
     if (ios) {
-      g.style.display = 'none';
+      scarica.href = 'https://apps.apple.com/it/app/greta-events/id6829495751';
       // App solo in Italia e Svizzera: telefono svizzero, negozio svizzero.
-      if (/-CH$/i.test(navigator.language || '')) a.href = a.href.replace('/it/', '/ch/');
+      if (/-CH$/i.test(navigator.language || '')) scarica.href = scarica.href.replace('/it/', '/ch/');
     } else if (android) {
-      a.style.display = 'none';
+      scarica.href = 'https://play.google.com/store/apps/details?id=com.gretaanimazione.events';
+      // Su Android il tasto per aprire l'app passa dall'indirizzo dell'app, che dal browser di Instagram funziona meglio.
+      document.getElementById('apri').href = 'intent://paintball#Intent;scheme=gretaevents;package=com.gretaanimazione.events;end';
     }
   })();
 </script>
