@@ -713,6 +713,44 @@
   .riquadro-angela p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.6; }
   body.tema-angela .riquadro-angela .pulsante { font-size: 15px; padding: 15px 10px; }
 
+  /* Sìena Day Wedding Planning & Events (collaborazione): bianco, nero e rosa antico, come il loro sito e il logo */
+  body.tema-siena {
+    --rosa-chiara: #f8ede8;
+    --rosa: #a96a52;
+    --rosa-scura: #231f1e;
+    --oro: #d9a58f;
+    --menta: #16876b;
+    --crema: #fbf8f5;
+    --superficie: #ffffff;
+    --testo: #231f1e;
+    --testo-muto: #75696a;
+    --bordo: #eadfd9;
+    --bordo-tratteggiato: #d9bfb2;
+    --danger: #9c2f36;
+    --bagliore-1: rgba(169, 106, 82, 0.05);
+    --bagliore-2: rgba(248, 237, 232, 0.60);
+    font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  body.tema-siena .decorazione-palloncini, body.tema-siena .logo-riquadro { display: none; }
+  body.tema-siena .intestazione { padding: 0 0 6px; overflow: visible; }
+  body.tema-siena .decorazione-siena { display: block; }
+  body.tema-siena .titolo-form { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 28px; line-height: 1.3; color: #231f1e; letter-spacing: 0.03em; }
+  body.tema-siena .titolo-form.intestazione-scelta { display: none; }
+  body.tema-siena .pulsante, body.tema-siena .pulsante-titolo { border-radius: 2px; box-shadow: none; font-family: "Lato", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-size: 15px; }
+  body.tema-siena .pulsante { background: #231f1e; }
+  body.tema-siena .pulsante.secondario { background: transparent; border: 1.5px solid #d9a58f; color: #231f1e; }
+  body.tema-siena .pulsante-titolo { background: #231f1e; padding: 21px 14px; font-size: 17px; line-height: 1.35; }
+  body.tema-siena .pulsante-titolo.secondario-tema { margin-top: 12px; background: #a96a52; }
+  .decorazione-siena { display: none; background: #ffffff; padding: 26px 20px 22px; border-bottom: 3px solid #d9a58f; text-align: center; }
+  .decorazione-siena .greta { color: #231f1e; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 33px; letter-spacing: 0.04em; }
+  .decorazione-siena .con { color: #a96a52; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 19px; margin: 2px 0 12px; }
+  .decorazione-siena img { display: block; width: 230px; max-width: 68%; height: auto; margin: 0 auto; }
+  .decorazione-siena .motto { color: #231f1e; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 19px; margin-top: 10px; }
+  .riquadro-siena { background: #fbf8f5; border-radius: 2px; border-top: 3px solid #d9a58f; padding: 20px 18px; margin-top: 28px; text-align: center; color: #231f1e; }
+  .riquadro-siena h2 { margin: 0 0 8px; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 27px; color: #231f1e; letter-spacing: 0.03em; }
+  .riquadro-siena p { margin: 0 0 16px; font-size: 16.5px; line-height: 1.6; }
+  body.tema-siena .riquadro-siena .pulsante { font-size: 14.5px; padding: 15px 10px; }
+
   .torna-indietro { align-self: flex-start; margin: 12px 20px 0; padding: 8px 14px; border: 1px solid var(--bordo); border-radius: 999px; background: var(--superficie); color: var(--testo); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .torna-indietro[hidden] { display: none; }
 
@@ -1165,6 +1203,8 @@
       'booking-angela-bock': 'angela',
       'booking-angela-bock-adults': 'angela',
       'booking-angela-bock-babysitting': 'angela',
+      'prenotazione-siena-day': 'siena',
+      'prenotazione-siena-day-adulti': 'siena',
       'prenotazione-ilaria-veggi': 'veggi',
       'prenotazione-ilaria-veggi-adulti': 'veggi',
       'prenotazione-seven-oclock': 'seven',
@@ -1644,6 +1684,13 @@
         <div class="con">in collaborazione con</div>
         <img src="/icons/logo-angela-bock.png" alt="Marry me in Italy" width="1000" height="480" />
         <div class="nome-angela">Angela Böck</div>
+      </div>
+
+      <div class="decorazione-siena">
+        <div class="greta">Greta Events</div>
+        <div class="con">in collaborazione con</div>
+        <img src="/icons/logo-siena-day.png" alt="Sìena Day Wedding Planning &amp; Events" width="889" height="900" />
+        <div class="motto">Il vostro sogno. La nostra firma.</div>
       </div>
 
       <div class="decorazione-veggi">
@@ -4496,7 +4543,7 @@
       aggiungiPdfAdulti();
     }
 
-    if (link && (link.tema === 'savina' || link.tema === 'maurizio' || link.tema === 'meoni' || link.tema === 'istanti' || link.tema === 'seven' || link.tema === 'betton' || link.tema === 'weddingitaly' || link.tema === 'pavanati' || link.tema === 'veggi' || link.tema === 'strategist' || link.tema === 'angela')) {
+    if (link && (link.tema === 'savina' || link.tema === 'maurizio' || link.tema === 'meoni' || link.tema === 'istanti' || link.tema === 'seven' || link.tema === 'betton' || link.tema === 'weddingitaly' || link.tema === 'pavanati' || link.tema === 'veggi' || link.tema === 'strategist' || link.tema === 'angela' || link.tema === 'siena')) {
       var riquadro = el('div', { class: 'riquadro-' + link.tema });
       riquadro.appendChild(testo('h2', null, 'Hai già prenotato?'));
       riquadro.appendChild(testo('p', null, 'Da qui puoi controllare e modificare i dati della tua festa in qualsiasi momento.'));
