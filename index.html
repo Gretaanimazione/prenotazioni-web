@@ -1205,6 +1205,8 @@
       'booking-angela-bock-babysitting': 'angela',
       'prenotazione-siena-day': 'siena',
       'prenotazione-siena-day-adulti': 'siena',
+      'booking-siena-day': 'siena',
+      'booking-siena-day-adults': 'siena',
       'prenotazione-ilaria-veggi': 'veggi',
       'prenotazione-ilaria-veggi-adulti': 'veggi',
       'prenotazione-seven-oclock': 'seven',
@@ -2039,6 +2041,7 @@
     document.title = 'Book with Greta Events';
     // la testata con il logo della collaborazione sta fuori da "app": l'osservatore non la vede
     Array.prototype.forEach.call(document.querySelectorAll('[class^="decorazione-"] .con'), function (n) { n.textContent = 'in collaboration with'; });
+    Array.prototype.forEach.call(document.querySelectorAll('.decorazione-siena .motto'), function (n) { n.textContent = 'Your dream. Our signature.'; });
     if (!osservatoreLingua) {
       osservatoreLingua = new MutationObserver(function (mutazioni) {
         mutazioni.forEach(function (mu) {
