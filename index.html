@@ -926,6 +926,9 @@
 
   .opzioni-riga { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
   .opzioni-riga input { width: auto; }
+  .condizioni-annullamento p { font-size: 14px; line-height: 1.5; margin: 0 0 10px; }
+  .campo.condizioni-annullamento label.opzioni-riga { display: flex; margin-bottom: 0; cursor: pointer; }
+  .condizioni-annullamento input { width: 20px; height: 20px; flex: none; }
 
   .griglia-pacchetti { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .card-pacchetto {
@@ -1820,6 +1823,8 @@
     'Ricerca non riuscita.': 'Search failed.',
     'No, è la mia prima volta: fai una nuova prenotazione': 'No, this is my first time: make a new booking',
     'Invia prenotazione': 'Send booking',
+    'Ho letto e accetto': 'I have read and agree',
+    'Puoi annullare gratis fino a 7 giorni prima della festa. Se annulli negli ultimi 7 giorni, è previsto un costo di 50 €.': 'You can cancel for free up to 7 days before the party. If you cancel within the last 7 days, there is a fee of 50 €.',
     'I tuoi dati vengono salvati automaticamente mentre compili.': 'Your details are saved automatically as you fill in the form.',
     'Prenotazione': 'Booking',
     'confermata!': 'confirmed!',
@@ -2399,6 +2404,17 @@
       });
     }
 
+    // Condizioni di annullamento: si accettano prima di inviare (Greta, 28 dic 2026).
+    var accettaInput = el('input', { type: 'checkbox', id: 'accetta-annullamento' });
+    var rigaAccetta = el('label', { class: 'opzioni-riga', for: 'accetta-annullamento' });
+    rigaAccetta.appendChild(accettaInput);
+    rigaAccetta.appendChild(testo('span', null, 'Ho letto e accetto'));
+    var bloccoAnnullamento = el('div', { class: 'campo condizioni-annullamento' }, [
+      testo('p', null, 'Puoi annullare gratis fino a 7 giorni prima della festa. Se annulli negli ultimi 7 giorni, è previsto un costo di 50 €.'),
+      rigaAccetta
+    ]);
+    app.appendChild(bloccoAnnullamento);
+
     var errore = testo('p', 'errore', '');
     app.appendChild(errore);
 
@@ -2465,6 +2481,13 @@
           : 'Inserisci un indirizzo email valido (per esempio nome@esempio.it).';
         var wrapperEmail = wrapperPerId[domandaEmail.id];
         if (wrapperEmail) wrapperEmail.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      if (!accettaInput.checked) {
+        errore.textContent = LINGUA === 'en'
+          ? 'Please tick "I have read and agree" to send your booking.'
+          : 'Per inviare la prenotazione spunta "Ho letto e accetto".';
+        bloccoAnnullamento.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
       bottone.disabled = true;
